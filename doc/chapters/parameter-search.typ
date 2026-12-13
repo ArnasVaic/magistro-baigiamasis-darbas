@@ -119,6 +119,8 @@ Prieš atlikdami parametrų paiešką naudojamt HPC, pasiruošiame 7 pradines s�
 
 Kiekvienai pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (_angl. SLURM job_), tai yra superkompiuterio abstrakcija skirta paleisti nepriklausomus skaičiavimus, šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
 
-Kiekvienai pradinei sąlygai įgyvendinama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizinių parametrų rinkiniais -- difuzijos $D_i$ ir reakcijos $k_i$ konstantomis bendrai diagramoje įvardintomis kaip $bold(theta)$. Iš kiekvieno bandymo rezultatų galime suskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami paraleliai naudojant 32 loginius procesorius.
+Kiekvienai pradinei sąlygai įgyvendinama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis bendrai diagramoje įvardintomis kaip $bold(theta)$. Iš kiekvieno bandymo rezultatų galime suskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami paraleliai naudojant 32 loginius procesorius.
 
 Rezultatu saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojame Optuna @akiba2019optuna karasą, kuris atlieka Beizo stiliaus paiešką (_angl. Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus meta-duomenis išsaugo artefakte, kuris dar vadiniamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darba yra vadinimas Optuna tyrimu.
+
+== Pirminiai paieškos rezultatai
