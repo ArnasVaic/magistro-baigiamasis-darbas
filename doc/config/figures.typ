@@ -59,13 +59,15 @@
     } 
   }
 
-  // Aux. Caption alignment is center by default
-  show figure.caption: set align(left)
-
-  // Aux. Caption justification is off by default
+  // Aux. As in Metodine_medziaga: a caption that fits on one line is
+  // centered, a longer one is justified across the full text width.
+  // Captions don't take the paragraph first-line indent
   show figure.caption: it => {
-    set par(justify: true)
-    it
+    set par(justify: true, first-line-indent: 0pt)
+    layout(size => {
+      let single-line = measure(it).width <= size.width
+      block(width: 100%, align(if single-line { center } else { left }, it))
+    })
   }
 
   body

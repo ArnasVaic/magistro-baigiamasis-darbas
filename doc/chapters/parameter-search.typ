@@ -29,7 +29,7 @@
 @experimental-data vaizduoja eksperimentinius duomenis, kuriais vadovaudamiesi bandysime rasti optimalius modelio parametrus, t. y. bandysime rasti tokius modelio parametrus, kurie minimizuoja vidutinės kvadratinės paklaidos (_angl. mean squared error_) kainos funkciją:
 
 $
-  cal(L)(bold(p), hat(bold(p))) = sum_(i=1)^5 (p_i-hat(p)_i)^2
+  cal(L)(bold(p), hat(bold(p))) = 1/5 sum_(i=1)^5 (p_i-hat(p)_i)^2
 $ <cost-function>
 
 Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kurios pagalba galėsime leisti daugelį skaičiavimo eksperimentų paraleliai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modelių optimizavimui naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas skirtas Python kalbai.
@@ -78,7 +78,7 @@ $ <cost-function>
 
 Turime tris skirtingas pradinės sąlygos konstrukcijos metodus ir kainos funkcija, kuri nusako kaip tiksliai duotas parametrų rinkinys atitinka realius duomenis. Sekantis žingsnis būtų atlikti daugybe bandymu su kiekviena konstrukcija ir rasti pakankamai gerą parametrų rinkinį, tačiau susiduriame su problema -- ideali pradinė sąlyga yra deterministišką, todėl jai toks algoritmas tiktų, tačiau kiti du apibrėžti konstrukcijos būdai šios savybės neturi. Tai reiškia, kad atlikdami bandymus, kiekvieną kartą naudotųme skirtingą parametrų rinkinį ir skirtingą pradinę sąlygą -- tai apsunkintų parametrų paiešką, nes tas pats parametrų rinkinys beveik visad gražintų skirtingą reakcijos trukmę. Kad tai kompensuoti, su šiomis pradinėmis sąlygomis reikėtų atlikti daug daugiau bandymų.
 
-Šią problema spręsime paprastu būdu, (???) bei (???) atlikome didelį kiekį eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės medianas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasrinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąją ir trečiąją kvartiles. Visiem šiem egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples
+Šią problema spręsime paprastu būdu, @random-squares-duration-histograms bei @perlin-distribution-histogram atlikome didelį kiekį eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės medianas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasrinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąją ir trečiąją kvartiles. Visiem šiem egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples
 
 // #todo[
 //   Key details for the text about @end-time-quartile-examples:
@@ -124,3 +124,107 @@ Kiekvienai pradinei sąlygai įgyvendinama 1500 bandymų, kurių metu yra sprend
 Rezultatu saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojame Optuna @akiba2019optuna karasą, kuris atlieka Beizo stiliaus paiešką (_angl. Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus meta-duomenis išsaugo artefakte, kuris dar vadiniamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darba yra vadinimas Optuna tyrimu.
 
 == Pirminiai paieškos rezultatai
+
+#figure(
+  table(
+    columns: 9,
+    align: (left, ..((center + horizon),) * 8),
+    table.header(
+      table.cell(rowspan: 2)[],
+      table.cell(rowspan: 2)[*Ideali*],
+      table.cell(colspan: 3)[*Atsitiktinė*],
+      table.cell(colspan: 3)[*Perlino*],
+      table.cell(rowspan: 2)[*Iš viso*],
+      [$Q_1$], [Mediana], [$Q_3$], [$Q_1$], [Mediana], [$Q_3$],
+    ),
+    [Realus laikas, val.], [3.06], [3.24], [3.24], [3.20], [3.24], [3.19], [3.21], [3.24],
+    [CPU laikas, val.], [96.8], [102.7], [102.7], [101.7], [102.9], [101.3], [101.8], [709.9],
+    [Vid. sprendimo trukmė, s], [228], [242], [242], [239], [242], [238], [239], [239],
+  ),
+  caption: [atliktų bandymų statistika su skirtingomis pradinėmis sąlygomis ir jų egzemplioriais.],
+) <hpc-compute-cost>
+
+@hpc-compute-cost vaizduoja atliktų bandymų statistiką -- skaičiavimas užtruko apie 3.5 val. tikro laiko, per kurį 32 loginiai procesoriai vykdė 1500 bandymus kiekvienai iš 7-ių pradinių sąlygų. Iš viso sunaudota $~710$ val. CPU laiko. Vidutinė vieno bandymo trukmė siekia $~4$ min.
+
+// #todo[
+//   Key details for the text about @search-history:
+//   - 5:3 run, data `py/results/ic_param_search/data/`. Grey dots: loss $cal(L)$ of every finished trial (log scale); lines: best loss so far per instance.
+//   - Trial 0 (the enqueued earlier fit) is left out; the TPE sampler still used it as an observation.
+//   - All cases: best loss falls from about $5 dot 10^2$ to about 40 within the first ~100 trials.
+//   - Then a shared plateau at $cal(L) approx 38$ for about 500–800 trials, the same value in every case (likely a common local minimum, not checked).
+//   - Break-off from the plateau between trials ~550 (random squares $Q_3$) and ~1200 (Perlin median), ending at $cal(L) approx 1$–$2.5$.
+//   - Random squares median and Perlin median still improve near trial 1300, so 1500 trials may not be enough for them.
+//   - Script: `py/results/search_visuals/history.py`.
+// ]
+
+#figure(
+  image("../assets/diagrams/parameter-search/search-history.png", width: 100%),
+  caption: [
+    Pradinių sąlygų ir jų egzemplorių paieškos procesas -- kainos funkcijos reikšmės priklausomybė nuo atlikto bandymų skaičiaus. Ryškios linijos vaizduoja geriausią kainos funkcijos reikšmę iki to momento.],
+) <search-history>
+
+@search-history galime pastebėti kelius įdomius momentus -- visos septynios pradinės sąlygos pasižymi tuo, kad paieškos procesas po maždaug pirmo šimto eksperimentų pasiekė plokštumą, kurioje kainos funkcijos reikšmė vis dar buvo gana didelė, tačiau praėjus keliems šimtams bandymų pavyko rasti tokius parametrų rinkinius, su kuriais skirtumai nuo tikrųjų reikšmių skiriasi daugiausiai per $~2%$, kaip pavaizduota @mass-parts Taip pat galime pastebėti, kad abiejų nedeterministiškų pradinių sąlygų atveju, vykdant paiešką su medianos egzemploriumi, įveikti šią plokštumą prireikė daugiau eksperimentų negu $Q_1$ arba $Q_3$ atveju.
+
+// #todo[
+//   Key details for the text about @mass-parts:
+//   - 5:3 run, best trial of every instance (trial 0, the earlier fit, left out). Each point: predicted minus experimental mass fraction $hat(p)_i - p_i$ in percentage points; zero line = experiment. Under each species: its experimental value $p_i$.
+//   - Lines only help follow one instance across the species, the order of the species means nothing.
+//   - Al#sub[2]O#sub[3] is 1.7–2.5 p.p. too low in every instance and Y#sub[2]O#sub[3] 0.4–1.8 p.p. too high in every instance: the same in all IC types, so not a D/k effect. Likely the 5:3 starting composition, while the experiment's percentages imply about 5:2.79 (the 5:2.79 run reaches best $cal(L)$ 0.10–0.63 against 1.22–2.44 here).
+//   - YAM, YAP, YAG: within about ±2.5 p.p., no IC type is consistently better. Largest misses: random squares median YAP (+2.4), ideal YAM (+2.1).
+//   - Perlin instances agree with each other more closely than the random squares instances.
+//   - Best losses 1.22–2.44 are close, but each reaches them with a different error pattern over the species.
+//   - Script: `py/results/search_visuals/mass_parts.py`.
+// ]
+
+#figure(
+  image("../assets/diagrams/parameter-search/mass-parts.png", width: 100%),
+  caption: [Skirtumai tarp tikrųjų masės dalių reikšmių ir tų, kurios buvo apskaičiuotos modeliuojant reakcija su parametrų rinkiniais, kurių kainos funkcijų reikšmės yra mažiausios. Linijos apjungia to paties egzemplioriaus masės dalių skirtumų reikšmes skirtingoms medžiagoms.],
+) <mass-parts>
+
+@mass-parts matome skirtumus tarp kompiutriniu modeliu gautų ir tikrųjų masės dalių procentų po 6h reakcijos naudojant pradinę sąlyga su 5:3 reagentu santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka pakankamai maža, tik apie $~2%$.
+
+// #todo[
+//   Key details for the text about @best-params and @best-params-table:
+//   - 5:3 run, best trial of every instance (trial 0, the earlier fit, left out): trials 1319 (ideal), 945 / 1321 / 1263 (random squares $Q_1$ / median / $Q_3$), 1406 / 1277 / 1119 (Perlin). Values are $log_(10)$, $D$ in m#super[2]/s, $k$ in m#super[3]/(mol s). Figure y ranges = search ranges ($D$: $-20 dots -12$, $k$: $-12 dots -6$). Lines only help follow one instance.
+//   - $k$ is pinned down: $k_2 approx 10^(-8.2)$ and $k_3 approx 10^(-9.1 dots -9.4)$ in all 7 instances, $k_1$ within one order ($-8.2 dots -7.2$).
+//   - $D$ spreads over 6–7 orders: $D_1$, $D_2$ between $10^(-17)$ and $10^(-20)$, $D_3$ … $D_5$ between $10^(-12)$ and $10^(-18)$.
+//   - Still a common shape: $D_1$, $D_2$ low, $D_3$ high, $D_4$ low, $D_5$ high; the $Q_1$ instances deviate most. Likely each $D$ only has to be on the right side of a threshold, not a specific value.
+//   - $D_3$ sits at the upper search limit ($approx -12.3$ vs $-12$) in 4 instances. Above about $10^(-14)$ the result no longer depends on $D$ (domain mixes faster than it reacts, see `cases.py`), so only "large" is determined.
+//   - Argument: the mass fractions after 6 h determine the reaction rates but hardly the diffusion coefficients; $D$ needs other data, e.g. several time points or spatially resolved measurements.
+//   - Script: `py/results/search_visuals/best_params.py`.
+// ]
+
+#figure(
+  image("../assets/diagrams/parameter-search/best-params.png", width: 100%),
+  caption: [
+    Geriausių parametrų rinkiniai nagrinėtom pradinėms sąlygoms. Skirtingų pradinių sąlygų rinkiniai vaizduojami atskirai. Difuzijos ir reakcijos koeficientai taip pat pavaizduoti atskirai.
+  ],
+) <best-params>
+
+@best-params matome, kad tarpusavio skirtumas tarp reakcijos koeficientų $k_1, k_2, k_3$ (diagramoje vertikalus skirtumas tarp tos spalvos taškų) nėra didelis -- siekia apie vieną eilę, taip yra todėl, kad reakcijos parametrai turi tiesioginį poveikį kainos kaino funkcijos reikšmėms. Tuo tarpu difuzijos koeficientų tarpusavio skirtumai visais atvejais gaunasi labai dideli -- ypač gerai tą galima matyti atsitiktinių dalelių atvejų, kada skirtumas tarp difuzujos koeficientų $D_3$ ir $D_1$ yra $~7$ eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Tikslios gautų parametrų reikšmės yra sudėtos į @best-params-table[over]
+
+#figure(
+  table(
+    columns: 8,
+    align: (left, ..((center + horizon),) * 7),
+    table.header(
+      table.cell(rowspan: 2)[],
+      table.cell(rowspan: 2)[*Ideali*],
+      table.cell(colspan: 3)[*Atsitiktinė*],
+      table.cell(colspan: 3)[*Perlino*],
+      [$Q_1$], [Mediana], [$Q_3$], [$Q_1$], [Mediana], [$Q_3$],
+    ),
+    [$log_(10) D_1$], [−17.79], [−17.21], [−18.22], [−18.77], [−17.94], [−18.11], [−19.70],
+    [$log_(10) D_2$], [−18.49], [−19.54], [−16.98], [−16.85], [−18.36], [−17.80], [−17.43],
+    [$log_(10) D_3$], [−13.89], [−14.20], [−12.31], [−12.40], [−13.55], [−12.30], [−12.27],
+    [$log_(10) D_4$], [−16.95], [−17.87], [−17.00], [−16.62], [−15.58], [−16.44], [−16.27],
+    [$log_(10) D_5$], [−14.25], [−12.85], [−14.47], [−14.24], [−13.62], [−13.93], [−13.88],
+    table.hline(),
+    [$log_(10) k_1$], [−8.20], [−8.03], [−7.72], [−7.98], [−7.16], [−7.84], [−7.73],
+    [$log_(10) k_2$], [−8.21], [−8.21], [−8.22], [−8.24], [−8.22], [−8.20], [−8.24],
+    [$log_(10) k_3$], [−9.13], [−9.21], [−9.37], [−9.25], [−9.10], [−9.14], [−9.12],
+    table.hline(),
+    [$cal(L)$], [1.82], [1.39], [2.44], [1.22], [1.81], [1.28], [1.23],
+  ),
+  caption: [#todo-inline[Caption: exact values of @best-params, $log_(10) D$ in m#super[2]/s, $log_(10) k$ in m#super[3]/(mol s), and the loss of each set.]],
+) <best-params-table>
