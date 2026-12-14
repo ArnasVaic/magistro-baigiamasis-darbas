@@ -23,18 +23,24 @@
         if type(supplement) == function { supplement = supplement(el) }
         if supplement == auto { supplement = el.supplement }
         let number = counter(heading).at(el.location()).map(str).join(".")
+        // Empty supplement, @sec[], gives just the number
+        if supplement in ([], "", none) { return link(el.location(), number) }
         return link(el.location(), [#number #supplement])
       }
 
       if el == none or el.func() != figure { return it }
-      let capt = it.element.caption
 
-      link(
-        el.location(), 
-        numbering(
-          el.numbering, ..el.counter.at(el.location())
-        ) + " " + el.supplement,
-      )
+      // An explicit supplement, e.g. @tab[lentelėje], wins. Otherwise
+      // (auto, or the function set above) use the figure's own supplement
+      let supplement = it.supplement
+      if supplement == auto or type(supplement) == function {
+        supplement = el.supplement
+      }
+
+      let number = numbering(el.numbering, ..el.counter.at(el.location()))
+      // Empty supplement, @tab[], gives just the number
+      if supplement in ([], "", none) { return link(el.location(), number) }
+      link(el.location(), number + " " + supplement)
     } else if lang == "en" {
       it
     }

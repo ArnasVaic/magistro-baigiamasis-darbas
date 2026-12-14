@@ -201,9 +201,11 @@ Rezultatu saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojame
   ],
 ) <best-params>
 
-@best-params matome, kad tarpusavio skirtumas tarp reakcijos koeficientų $k_1, k_2, k_3$ (diagramoje vertikalus skirtumas tarp tos spalvos taškų) nėra didelis -- siekia apie vieną eilę, taip yra todėl, kad reakcijos parametrai turi tiesioginį poveikį kainos kaino funkcijos reikšmėms. Tuo tarpu difuzijos koeficientų tarpusavio skirtumai visais atvejais gaunasi labai dideli -- ypač gerai tą galima matyti atsitiktinių dalelių atvejų, kada skirtumas tarp difuzujos koeficientų $D_3$ ir $D_1$ yra $~7$ eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Tikslios gautų parametrų reikšmės yra sudėtos į @best-params-table[over]
+@best-params matome, kad skirtumas tarp reakcijos koeficientų $k_i$ gautų modeliuojant skirtingas pradines sąlygas (diagramoje vertikalus skirtumas tarp greta esančių skirtingos spalvos taškų) nėra didelis -- daugeliu atveju skirtumas nesiekia vienos eilės. Taip nutinka dėl to, kad pasirinkti reakcijos parametrai turi tiesioginį poveikį masės dalių procentams reakcijos pabaigoje. Tuo tarpu difuzijos koeficientų skirtumai visais atvejais gaunasi palyginus dideli -- ypač gerai tą galima matyti atsitiktinių dalelių atvejų, kada skirtumas tarp difuzujos koeficiento $D_2$ gauto modeliuojant $Q_1$ egzempliorių ir medianos egzempliorių yra $~3$ eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Apytikslės gautų parametrų reikšmės yra pateiktos lentelėje @best-params-table[].
 
 #figure(
+  {
+  set text(size: 10pt)
   table(
     columns: 8,
     align: (left, ..((center + horizon),) * 7),
@@ -214,17 +216,18 @@ Rezultatu saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojame
       table.cell(colspan: 3)[*Perlino*],
       [$Q_1$], [Mediana], [$Q_3$], [$Q_1$], [Mediana], [$Q_3$],
     ),
-    [$log_(10) D_1$], [−17.79], [−17.21], [−18.22], [−18.77], [−17.94], [−18.11], [−19.70],
-    [$log_(10) D_2$], [−18.49], [−19.54], [−16.98], [−16.85], [−18.36], [−17.80], [−17.43],
-    [$log_(10) D_3$], [−13.89], [−14.20], [−12.31], [−12.40], [−13.55], [−12.30], [−12.27],
-    [$log_(10) D_4$], [−16.95], [−17.87], [−17.00], [−16.62], [−15.58], [−16.44], [−16.27],
-    [$log_(10) D_5$], [−14.25], [−12.85], [−14.47], [−14.24], [−13.62], [−13.93], [−13.88],
+    [$D_1$], [$1.62 dot 10^(-18)$], [$6.12 dot 10^(-18)$], [$6.01 dot 10^(-19)$], [$1.71 dot 10^(-19)$], [$1.15 dot 10^(-18)$], [$7.75 dot 10^(-19)$], [$1.98 dot 10^(-20)$],
+    [$D_2$], [$3.27 dot 10^(-19)$], [$2.91 dot 10^(-20)$], [$1.05 dot 10^(-17)$], [$1.41 dot 10^(-17)$], [$4.41 dot 10^(-19)$], [$1.58 dot 10^(-18)$], [$3.70 dot 10^(-18)$],
+    [$D_3$], [$1.28 dot 10^(-14)$], [$6.32 dot 10^(-15)$], [$4.93 dot 10^(-13)$], [$4.00 dot 10^(-13)$], [$2.85 dot 10^(-14)$], [$5.02 dot 10^(-13)$], [$5.36 dot 10^(-13)$],
+    [$D_4$], [$1.12 dot 10^(-17)$], [$1.34 dot 10^(-18)$], [$1.01 dot 10^(-17)$], [$2.38 dot 10^(-17)$], [$2.63 dot 10^(-16)$], [$3.62 dot 10^(-17)$], [$5.38 dot 10^(-17)$],
+    [$D_5$], [$5.58 dot 10^(-15)$], [$1.40 dot 10^(-13)$], [$3.40 dot 10^(-15)$], [$5.81 dot 10^(-15)$], [$2.38 dot 10^(-14)$], [$1.16 dot 10^(-14)$], [$1.30 dot 10^(-14)$],
     table.hline(),
-    [$log_(10) k_1$], [−8.20], [−8.03], [−7.72], [−7.98], [−7.16], [−7.84], [−7.73],
-    [$log_(10) k_2$], [−8.21], [−8.21], [−8.22], [−8.24], [−8.22], [−8.20], [−8.24],
-    [$log_(10) k_3$], [−9.13], [−9.21], [−9.37], [−9.25], [−9.10], [−9.14], [−9.12],
+    [$k_1$], [$6.32 dot 10^(-9)$], [$9.39 dot 10^(-9)$], [$1.91 dot 10^(-8)$], [$1.05 dot 10^(-8)$], [$6.87 dot 10^(-8)$], [$1.46 dot 10^(-8)$], [$1.87 dot 10^(-8)$],
+    [$k_2$], [$6.10 dot 10^(-9)$], [$6.18 dot 10^(-9)$], [$5.99 dot 10^(-9)$], [$5.75 dot 10^(-9)$], [$6.00 dot 10^(-9)$], [$6.25 dot 10^(-9)$], [$5.81 dot 10^(-9)$],
+    [$k_3$], [$7.44 dot 10^(-10)$], [$6.16 dot 10^(-10)$], [$4.25 dot 10^(-10)$], [$5.60 dot 10^(-10)$], [$7.86 dot 10^(-10)$], [$7.20 dot 10^(-10)$], [$7.64 dot 10^(-10)$],
     table.hline(),
     [$cal(L)$], [1.82], [1.39], [2.44], [1.22], [1.81], [1.28], [1.23],
-  ),
-  caption: [#todo-inline[Caption: exact values of @best-params, $log_(10) D$ in m#super[2]/s, $log_(10) k$ in m#super[3]/(mol s), and the loss of each set.]],
+  )
+  },
+  caption: [ Apytikslės rastų parametrų rinkinių reikšmės skirtingoms pradinėms sąlygoms, jų egzemplioriams ir kainos funkcijos reikšmės kiekvienam rinkiniui. Konstantų matavimo vienetai: $[D_i] = "m"^2 \/ "s"$, $[k_i] = "m"^3 \/ ("mol s")$],
 ) <best-params-table>
