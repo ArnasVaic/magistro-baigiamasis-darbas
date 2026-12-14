@@ -44,7 +44,7 @@ $
   #partial-t($q_5$) = k_3q_1q_4
 $
 
-Čia $k_i, i = 1, 2, 3$ yra individualių reakcijų greičio konstantos. Gautas lygtis galime apjungti ir sudaryti bendrą modelį kartu jį aprašant ne per molinius medžiagų kiekius, o molines koncentracijas papildomai įtraukiant ir difuzijos procesą:
+Čia $k_i, i = 1, 2, 3$ yra individualių reakcijų greičio konstantos. Gautas lygtis galime sujungti ir sudaryti bendrą modelį kartu jį aprašant ne moliniais medžiagų kiekiais, o molinėmis koncentracijomis papildomai įtraukiant ir difuzijos procesą:
 
 $
   (partial c_1) / (partial t) & = D_1 nabla^2 c_1 - k_1c_1c_2 - k_2c_1c_3 - k_3c_1c_4 \
@@ -54,13 +54,13 @@ $
   (partial c_5) / (partial t) & = D_5 nabla^2 c_5 + k_3c_1c_4
 $ <long-sytem-eqs>
 
-Čia $D_i$ -- medžiagų difuzijos konstantos, $k_i$ -- reakcijos greičio konstantos. Sąryšis tarp molinio medžiagos kiekio $q_i$ ir molinės medžiagos koncentracijos $c_i$ yra štai toks:
+Čia $D_i$ -- medžiagų difuzijos konstantos, $k_i$ -- reakcijos greičio konstantos. Sąryšis tarp molinio medžiagos kiekio $q_i$ ir molinės medžiagos koncentracijos $c_i$ yra toks:
 
 $
   q_i (t) = integral_Omega c_i (x, y,t) d V
 $
 
-Čia $Omega$ yra erdvės sritis, kurioje modeliuojame reakciją. Apjungiant lygtis @long-sytem-eqs[], sistemą galima užrašyti ir glaustesniu formatu:
+Čia $Omega$ yra erdvės sritis, kurioje modeliuojame reakciją. Sujungus lygtis @long-sytem-eqs[], sistemą galima užrašyti ir glaustesniu pavidalu:
 
 $
   (partial bold(c)) / (partial t) = bold(D) dot.o nabla^2 bold(c) + bold(S) "diag"(bold(k)) bold(phi)(bold(c)) \
@@ -73,7 +73,7 @@ kur $bold(S)$ -- stoichiometrinė matrica, $bold(D) = (D_1, D_2, D_3, D_4, D_5)$
 
 == Pradinė ir kraštinė sąlygos
 
-Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios po erdvę ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu m^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu m^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition.
+Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios erdvėje ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu m^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu m^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition.
 
 #let mixture-pefect() = {
   // draw.set-style(
@@ -244,7 +244,7 @@ $ <math-boundary-cond>
   caption: [Modeliuojamai kvadratinei sričiai pritaikyta Neumano kraštinė sąlyga.],
 ) <boundary-condition>
 
-Verta paminėti, kad pradinėje sąlygoje naudojamos pradinių medžiagų molinės koncentracijos $c^0_1$ ir $c^0_2$ atitinka stoichiometrinę sąlygą -- šių medžiagų santykis toks, kad reakcijos eigoje abi medžiagos visiškai sureaguotų. Šis santykis yra $5 : 3$, jis gali būti išvestas iš supaprastintos cheminės reakcijos @simplified-chemical-reaction[lygt.] arba iš pilnų cheminių lygčių @complex-chemical-reaction[]. Konkrečias $c^0_1$ ir $c^0_2$ reikšmes galime pasirinkti pagal fizinių medžiagų tankius ir molines mases:
+Verta paminėti, kad pradinėje sąlygoje naudojamos pradinių medžiagų molinės koncentracijos $c^0_1$ ir $c^0_2$ atitinka stoichiometrinę sąlygą -- šių medžiagų santykis toks, kad reakcijos eigoje abi medžiagos visiškai sureaguotų. Šis santykis yra $5 : 3$, jis gali būti išvestas iš supaprastintos cheminės reakcijos @simplified-chemical-reaction[lygt.] arba iš visų cheminių lygčių @complex-chemical-reaction[]. Konkrečias $c^0_1$ ir $c^0_2$ reikšmes galime pasirinkti pagal fizinių medžiagų tankius ir molines mases:
 
 $
   c^0_1 = c_(#al-ox) = rho_(#al-ox) / M_(#al-ox) = (3.987 " g cm"^(-3)) / (101.96 " g mol"^(-1)) = 3.91 times 10^(-14) "mol" / (mu"m"^3)\

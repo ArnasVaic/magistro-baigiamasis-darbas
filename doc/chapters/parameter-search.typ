@@ -22,7 +22,7 @@
     [(YAG) masės dalis (%), $p_5$], [6.61], [12.05], [12.27],
   ),
   caption: [
-    Eksperimentiniai duomenys, kuriuos paruošė Vilniaus Universiteto Chemijos ir Geomokslų fakulteto mokslininkai, atlikdami YAG sintezės reakciją laboratorijoje. Lentelėje pateiktos skirtingų medžiagų procentinės masės dalys $p_i$ praėjus tam tikram laikui nuo reakcijos pradžios, kai reakcija vykdoma prie įvairių temperatūrų.
+    Eksperimentiniai duomenys, kuriuos paruošė Vilniaus Universiteto Chemijos ir Geomokslų fakulteto mokslininkai, atlikdami YAG sintezės reakciją laboratorijoje. Lentelėje pateiktos skirtingų medžiagų procentinės masės dalys $p_i$ praėjus tam tikram laikui nuo reakcijos pradžios, kai reakcija vykdoma skirtingose temperatūrose.
   ],
 ) <experimental-data>
 
@@ -32,7 +32,7 @@ $
   cal(L)(bold(p), hat(bold(p))) = 1/5 sum_(i=1)^5 (p_i-hat(p)_i)^2
 $ <cost-function>
 
-Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kurios pagalba galėsime leisti daugelį skaičiavimo eksperimentų paraleliai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modelių optimizavimui naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas, skirtas Python kalbai.
+Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kuria naudodamiesi galėsime leisti daugelį skaičiavimo eksperimentų lygiagrečiai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modeliams optimizuoti naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas, skirtas Python kalbai.
 
 #let Dunit = $mu m^2 dot h^(-1)$
 #let Kunit = $mu "m"^3 \/ ("mol h")$
@@ -50,7 +50,7 @@ $ <cost-function>
 //     [$k_2$], [ $6.2080 times 10^13 #Kunit$],
 //     [$k_3$], [ $9.2367 times 10^12 #Kunit$],
 //   ),
-//   caption: [ Modelio parametrų optimizavimo rezultatai. Parametrų paieška vykdyta VU MIF HPC. Paieškai buvo naudota 16 paraleliai veikiančių darbininkų (_angl. worker_), kiekvienas kurių atliko $100$ bandymų. Parametrų paieška užtruko 13 min 35s. ],
+//   caption: [ Modelio parametrų optimizavimo rezultatai. Parametrų paieška vykdyta VU MIF HPC. Paieškai buvo naudota 16 lygiagrečiai veikiančių darbininkų (_angl. worker_), kiekvienas kurių atliko $100$ bandymų. Parametrų paieška užtruko 13 min 35s. ],
 // ) <optim-results>
 
 // @optim-results vaizduoja rastą parametrų rinkinį, su kuriais kainos funkcija pasiekė mažiausią reikšmę -- 1.9634. Galime palyginti medžiagų masės dalis tarpusavyje:
@@ -76,9 +76,9 @@ $ <cost-function>
 
 == Pradinių sąlygų pasirinkimas
 
-Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkciją, kuri nusako, kaip tiksliai duotas parametrų rinkinys atitinka realius duomenis. Sekantis žingsnis būtų atlikti daugybę bandymų su kiekviena konstrukcija ir rasti pakankamai gerą parametrų rinkinį, tačiau susiduriame su problema -- ideali pradinė sąlyga yra deterministiška, todėl jai toks algoritmas tiktų, tačiau kiti du apibrėžti konstrukcijos būdai šios savybės neturi. Tai reiškia, kad, atlikdami bandymus, kiekvieną kartą naudotųme skirtingą parametrų rinkinį ir skirtingą pradinę sąlygą -- tai apsunkintų parametrų paiešką, nes tas pats parametrų rinkinys beveik visad grąžintų skirtingą reakcijos trukmę. Kad tai kompensuoti, su šiomis pradinėmis sąlygomis reikėtų atlikti daug daugiau bandymų.
+Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkciją, kuri nusako, kaip tiksliai duotas parametrų rinkinys atitinka realius duomenis. Kitas žingsnis būtų atlikti daugybę bandymų su kiekviena konstrukcija ir rasti pakankamai gerą parametrų rinkinį, tačiau susiduriame su problema -- ideali pradinė sąlyga yra deterministiška, todėl jai toks algoritmas tiktų, tačiau kiti du apibrėžti konstrukcijos būdai šios savybės neturi. Tai reiškia, kad, atlikdami bandymus, kiekvieną kartą naudotųme skirtingą parametrų rinkinį ir skirtingą pradinę sąlygą -- tai apsunkintų parametrų paiešką, nes tas pats parametrų rinkinys beveik visada grąžintų skirtingą reakcijos trukmę. Kad tai kompensuotume, su šiomis pradinėmis sąlygomis reikėtų atlikti daug daugiau bandymų.
 
-Šią problemą spręsime paprastu būdu: @random-squares-duration-histograms bei @perlin-distribution-histogram atlikome didelį kiekį eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės medianas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasirinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąją ir trečiąją kvartiles. Visiems šiems egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples.
+Šią problemą spręsime paprastu būdu: @random-squares-duration-histograms bei @perlin-distribution-histogram atlikome daug eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės medianas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasirinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąją ir trečiąją kvartiles. Visiems šiems egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples.
 
 // #todo[
 //   Key details for the text about @end-time-quartile-examples:
@@ -115,13 +115,13 @@ Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkci
 //   - Cost: about 45 s per solve, about 40 min per case.
 // ]
 
-Prieš atlikdami parametrų paiešką naudodami HPC, pasiruošiame 7 pradines sąlygas -- vieną idealios pradinės sąlygos egzempliorių (užtenka vieno todėl, kad jis visad toks pat) ir du rinkinius nedeterministiškoms pradinėms sąlygoms. @hpc-setup "Atsitiktinė" įvardina pradinę sąlygą, kurioje atsitiktinai išdėstytos idealios dalelės, o "Perlino" įvardina Perlino triukšmu grįstą pradinę sąlygą. Abu šiuos rinkinius sudaro pradinių sąlygų egzemplioriai, kurie yra arčiausiai pirmosios, trečiosios kvartilių arba medianos pagal reakcijos trukmę, kaip pavaizduota @end-time-quartile-examples.
+Prieš atlikdami parametrų paiešką naudodami HPC, pasiruošiame 7 pradines sąlygas -- vieną idealios pradinės sąlygos egzempliorių (užtenka vieno, nes jis visada toks pat) ir du rinkinius nedeterministiškoms pradinėms sąlygoms. @hpc-setup "Atsitiktinė" žymi pradinę sąlygą, kurioje atsitiktinai išdėstytos idealios dalelės, o "Perlino" žymi Perlino triukšmu grįstą pradinę sąlygą. Abu šiuos rinkinius sudaro pradinių sąlygų egzemplioriai, kurie yra arčiausiai pirmosios, trečiosios kvartilių arba medianos pagal reakcijos trukmę, kaip pavaizduota @end-time-quartile-examples.
 
-Kiekvienam pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (_angl. SLURM job_). Tai yra superkompiuterio abstrakcija, skirta paleisti nepriklausomus skaičiavimus. Šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
+Kiekvienam pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (_angl. SLURM job_). Tai yra superkompiuterio abstrakcija, skirta nepriklausomiems skaičiavimams paleisti. Šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
 
-Kiekvienai pradinei sąlygai įgyvendinama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis, bendrai diagramoje įvardintomis kaip $bold(theta)$. Iš kiekvieno bandymo rezultatų galime suskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami paraleliai naudojant 32 loginius procesorius.
+Kiekvienai pradinei sąlygai atliekama 1500 bandymų, kurių metu yra sprendžiama YAG sintezės reakcijos lygčių sistema su skirtingais fizinių parametrų rinkiniais -- difuzijos $D_1, dots, D_5$ ir reakcijos $k_1, k_2, k_3$ konstantomis, bendrai diagramoje pažymėtomis $bold(theta)$. Iš kiekvieno bandymo rezultatų galime apskaičiuoti masės dalis $hat(bold(p))$, kurias lyginant su tikrosiomis gauname kainos funkcijos $cal(L)$ reikšmes. Bandymai buvo atliekami lygiagrečiai naudojant 32 loginius procesorius.
 
-Rezultatų saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojame Optuna @akiba2019optuna karkasą, kuris atlieka Bajeso stiliaus paiešką (_angl. Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją, apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus meta-duomenis išsaugo artefakte, kuris dar vadiniamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darbą, yra vadinamas Optuna tyrimu.
+Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Optuna @akiba2019optuna karkasą, kuris atlieka Bajeso stiliaus paiešką (_angl. Bayesian style search_) su duota kainos funkcija. Šiuo atveju naudosime funkciją, apibrėžtą @cost-function[lygtyje]. Optuna visų bandymų kainos reikšmes ir papildomus meta-duomenis išsaugo artefakte, kuris dar vadiniamas žurnalu. Pagrindinis procesas, kuris orkestruoja visą šį darbą, yra vadinamas Optuna tyrimu.
 
 == Pirminiai paieškos rezultatai
 
@@ -178,10 +178,10 @@ Rezultatų saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojam
 
 #figure(
   image("../assets/diagrams/parameter-search/mass-parts.png", width: 100%),
-  caption: [Skirtumai tarp tikrųjų masės dalių reikšmių ir tų, kurios buvo apskaičiuotos modeliuojant reakciją su parametrų rinkiniais, kurių kainos funkcijų reikšmės yra mažiausios. Linijos apjungia to paties egzemplioriaus masės dalių skirtumų reikšmes skirtingoms medžiagoms.],
+  caption: [Skirtumai tarp tikrųjų masės dalių reikšmių ir tų, kurios buvo apskaičiuotos modeliuojant reakciją su parametrų rinkiniais, kurių kainos funkcijų reikšmės yra mažiausios. Linijos jungia to paties egzemplioriaus masės dalių skirtumų reikšmes skirtingoms medžiagoms.],
 ) <mass-parts>
 
-@mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų po 6h reakcijos naudojant pradinę sąlygą su 5:3 reagentų santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka pakankamai maža, tik apie $~2%$.
+@mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų po 6h reakcijos naudojant pradinę sąlygą su 5:3 reagentų santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka gana maža, tik apie $~2%$.
 
 // #todo[
 //   Key details for the text about @best-params and @best-params-table:
@@ -201,7 +201,7 @@ Rezultatų saugojimui, bandymų organizavimui ir parametrų parinkčiai naudojam
   ],
 ) <best-params>
 
-@best-params matome, kad skirtumas tarp reakcijos koeficientų $k_i$, gautų modeliuojant skirtingas pradines sąlygas (diagramoje vertikalus skirtumas tarp greta esančių skirtingos spalvos taškų), nėra didelis -- daugeliu atveju skirtumas nesiekia vienos eilės. Taip nutinka dėl to, kad pasirinkti reakcijos parametrai turi tiesioginį poveikį masės dalių procentams reakcijos pabaigoje. Tuo tarpu difuzijos koeficientų skirtumai visais atvejais gaunasi palyginus dideli -- ypač gerai tą galima matyti atsitiktinių dalelių atveju, kada skirtumas tarp difuzijos koeficiento $D_2$, gauto modeliuojant $Q_1$ egzempliorių, ir medianos egzempliorių yra $~3$ eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Apytikslės gautų parametrų reikšmės yra pateiktos lentelėje @best-params-table[].
+@best-params matome, kad skirtumas tarp reakcijos koeficientų $k_i$, gautų modeliuojant skirtingas pradines sąlygas (diagramoje vertikalus skirtumas tarp greta esančių skirtingos spalvos taškų), nėra didelis -- daugeliu atveju skirtumas nesiekia vienos eilės. Taip nutinka dėl to, kad pasirinkti reakcijos parametrai turi tiesioginį poveikį masės dalių procentams reakcijos pabaigoje. Tuo tarpu difuzijos koeficientų skirtumai visais atvejais yra palyginti dideli -- ypač gerai tai galima matyti atsitiktinių dalelių atveju, kai skirtumas tarp difuzijos koeficiento $D_2$, gauto modeliuojant $Q_1$ egzempliorių, ir medianos egzempliorių yra $~3$ eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Apytikslės gautų parametrų reikšmės yra pateiktos lentelėje @best-params-table[].
 
 #figure(
   {

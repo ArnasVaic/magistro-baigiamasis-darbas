@@ -33,20 +33,20 @@ $
 
 == Supaprastinto modelio rezultatų verifikavimas
 
-Vienas iš šio modelio architektūros privalumų -- vartotojas, dirbantis su sprendėjo API, turi galimybę savo nuožiūra pasirinkti stoichiometrinę matricą, kuri bus naudojama rasti sprendinį. Tai leidžia modeliuoti ne tik papildytą YAG sintezės uždavinį, kurį nagrinėjame šiame tyrime, tačiau ir panašias sistemas, pavyzdžiui, anksčiau minėtą supaprastintą YAG sintezės modelį (@simplified-chemical-reaction[lygt.]), kurio stoichiometrinė matrica atrodytų taip:
+Vienas iš šio modelio architektūros privalumų -- naudotojas, dirbantis su sprendėjo API, turi galimybę savo nuožiūra pasirinkti stoichiometrinę matricą, kuri bus naudojama sprendiniui rasti. Tai leidžia modeliuoti ne tik papildytą YAG sintezės uždavinį, kurį nagrinėjame šiame tyrime, bet ir panašias sistemas, pavyzdžiui, anksčiau minėtą supaprastintą YAG sintezės modelį (@simplified-chemical-reaction[lygt.]), kurio stoichiometrinė matrica atrodytų taip:
 
 $
   bold(S) = mat(-5, 0, 0; -3, 0, 0; 0, 0, 0; 0, 0, 0; 2, 0, 0)
 $ <simplified-stoichiometry-matrix>
 
-Tai gali būti naudinga norint patikrinti, ar konstruojamo modelio rezultatai atitinka kitų modelių rezultatus. Kadangi 3-4 eilutės turi tik nulines reikšmes, 3-4 medžiagos supaprastintame modelyje neatlieka jokios funkcijos -- produkto formavimąsi lemia tik pirmos dvi medžiagos. Esant tokioms aplinkybėms, masės pasiskirstymo evoliuciją apibūdinti nėra sudėtinga -- reakcijai prasidedant skirtingų medžiagų plotai nepersidengia, tačiau veikiant difuzijai medžiagos pasiekia viena kitą ir reaguoja. Reakcija vyksta intensyviausiai ten, kur atstumas tarp skirtingų medžiagų yra mažiausias, t. y. ant ribos, skiriančios dvi medžiagas. Apibūdinta reakcijos eiga atsiskleidžia pavyzdžiuose iš @vaicekauskas2025yag. Šiuo atveju patikrinsime, ar galime atkartoti apibūdintą supaprastintą reakciją naudojant stoichiometrinę matricą iš @simplified-stoichiometry-matrix[lygt.].
+Tai gali būti naudinga norint patikrinti, ar konstruojamo modelio rezultatai atitinka kitų modelių rezultatus. Kadangi 3-4 eilutės turi tik nulines reikšmes, 3-4 medžiagos supaprastintame modelyje neatlieka jokios funkcijos -- produkto formavimąsi lemia tik pirmos dvi medžiagos. Esant tokioms aplinkybėms, masės pasiskirstymo evoliuciją apibūdinti nėra sudėtinga -- reakcijai prasidedant skirtingų medžiagų plotai nepersidengia, tačiau veikiant difuzijai medžiagos pasiekia viena kitą ir reaguoja. Reakcija vyksta intensyviausiai ten, kur atstumas tarp skirtingų medžiagų yra mažiausias, t. y. ties riba, skiriančia dvi medžiagas. Apibūdinta reakcijos eiga atsiskleidžia pavyzdžiuose iš @vaicekauskas2025yag. Šiuo atveju patikrinsime, ar galime atkartoti apibūdintą supaprastintą reakciją naudojant stoichiometrinę matricą iš @simplified-stoichiometry-matrix[lygt.].
 
 #figure(
   image("../assets/diagrams/simplified_reaction_dynamics_example.png", width: 75%),
   caption: [ Modelio rezultatai, kai naudojama supaprastinto cheminio modelio stoichiometrinė matrica. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio rezoliucija $W = H = 100,$ o $Delta x = Delta y = 1/99$.],
 ) <simplified-frame-example>
 
-Rezultatai, matomi @simplified-frame-example, sutampa su prieš tai pateiktu reakcijos aprašymu. Taip pat galime pastebėti tam tikrų simetrijų, kurias lemia pasirinkta pradinė sąlyga. Jei laikysime, kad taškas (0, 0) žymi srities centrą, tuomet produkto tankio pasiskirstymas visuose laiko taškuose yra simetriškas aplink $x=0, y=0, y=x, y=-x$.
+Rezultatai, matomi @simplified-frame-example, sutampa su prieš tai pateiktu reakcijos aprašymu. Taip pat galime pastebėti tam tikrų simetrijų, kurias lemia pasirinkta pradinė sąlyga. Jei laikysime, kad taškas (0, 0) žymi srities centrą, tuomet produkto tankio pasiskirstymas visais laiko momentais yra simetriškas tiesių $x=0, y=0, y=x, y=-x$ atžvilgiu.
 
 // TODO: ar išeina gauti identiškus pabaigos laiko rezultatus?
 
@@ -57,11 +57,11 @@ Rezultatai, matomi @simplified-frame-example, sutampa su prieš tai pateiktu rea
   caption: [Modelio rezultatai, kai naudojama išplėsta stoichiometrinė matrica $bold(S)$ iš @compact-model-and-related-notation[lygt.]. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio rezoliucija $W = H = 100,$ o $Delta x = Delta y = 1/99$. ],
 ) <frame-example>
 
-@frame-example matome modelio rezultatus, kai naudojama pilna stoichiometrinė matrica. Šiuo atveju modelio rezultatas yra penkių medžiagų tankio pasiskirstymo istorija laike. Modelio parametrai šiam (kaip ir praeitam) pavyzdžiui yra parinkti atsitiktiniu būdu norint pademonstruoti reakcijoje slypinčią dinamiką. Kadangi parametrų fiziniai matai pavyzdyje neturi prasmės, todėl ir tankio reikšmių amplitudę žyminčios spalvų juostos (_angl. colorbars_) matavimo vienetų neturi.
+@frame-example matome modelio rezultatus, kai naudojama pilna stoichiometrinė matrica. Šiuo atveju modelio rezultatas yra penkių medžiagų tankio pasiskirstymo istorija laike. Modelio parametrai šiam (kaip ir ankstesniam) pavyzdžiui yra parinkti atsitiktiniu būdu norint pademonstruoti reakcijoje slypinčią dinamiką. Kadangi parametrų fiziniai matai pavyzdyje neturi prasmės, tankio reikšmių amplitudę žyminčios spalvų juostos (_angl. colorbars_) matavimo vienetų neturi.
 
-Šį modelio rezultatą galime lyginti su prieš tai pateiktu pavyzdžiu @const-mass, kuriame matome tik masės dalies kitimą per laiką. Pirmuoju pavaizduotu laiko momentu (pirma eilutė) YAP, YAM ir YAG medžiagų beveik nėra arba jos tik pradeda formuotis. Laikui bėgant šios medžiagos difunduoja ir reaguoja tik tarpusavyje, formuodamos tarpinius (YAM, YAP) ir galutinį (YAG) produktus.
+Šį modelio rezultatą galime lyginti su prieš tai pateiktu pavyzdžiu @const-mass, kuriame matome tik masės dalies kitimą laikui bėgant. Pirmuoju pavaizduotu laiko momentu (pirma eilutė) YAP, YAM ir YAG medžiagų beveik nėra arba jos tik pradeda formuotis. Laikui bėgant šios medžiagos difunduoja ir reaguoja tik tarpusavyje, formuodamos tarpinius (YAM, YAP) ir galutinį (YAG) produktus.
 
-Galime pastebėti, kad šį kartą sprendinys turi mažiau simetrijų negu prieš tai pademonstruoto supaprastinto modelio sprendinys (@simplified-frame-example), nors ir naudojama identiška pradinė sąlyga. Laikant tašką (0, 0) srities centru, šiuo atveju tarpiniai ir galutinis produktai turi simetrijas aplink $y=x$ ir $y=-x$ ašis. Dviejų papildomų medžiagų modeliavimas modelio sprendiniui suteikia daug sudėtingesnį elgesį. 
+Galime pastebėti, kad šį kartą sprendinys turi mažiau simetrijų negu prieš tai pademonstruoto supaprastinto modelio sprendinys (@simplified-frame-example), nors ir naudojama identiška pradinė sąlyga. Laikant tašką (0, 0) srities centru, šiuo atveju tarpiniai ir galutinis produktai yra simetriški $y=x$ ir $y=-x$ tiesių atžvilgiu. Dviejų papildomų medžiagų modeliavimas modelio sprendiniui suteikia daug sudėtingesnį elgesį. 
 
 
 // Gal nereikia, tiesiog nieko nesakius pereiti prie pvz?

@@ -1,6 +1,6 @@
 = Skaitinis modelis <numerical-solve>
 
-Sudarytą matematinį modelį spręsime naudodami ADI schemą. Naudodamiesi šiuo metodu padalinsime sprendinio paieškos kitame laiko žingsnyje problemą į dvi dalis. Vietoje to, kad spręstume lygtį tiesiogiai ieškodami sprendinio reikšmės sekančiu laiko momentu $bold(c)^(n+1)$, pirmiausia rasime tarpinį sprendinį $bold(c)^*$. 
+Sudarytą matematinį modelį spręsime naudodami ADI schemą. Naudodamiesi šiuo metodu padalinsime sprendinio paieškos kitame laiko žingsnyje problemą į dvi dalis. Užuot spręsdami lygtį tiesiogiai ir ieškodami sprendinio reikšmės kitu laiko momentu $bold(c)^(n+1)$, pirmiausia rasime tarpinį sprendinį $bold(c)^*$. 
 
 #let diff_part(var, sup) = $(delta_#var^2[bold(c)^#sup])/(Delta #var^2)$
 
@@ -8,7 +8,7 @@ $
 (bold(c)^*-bold(c)^n)/(1/2 Delta t)=bold(D) dot.o (#diff_part($x$, $*$)+#diff_part($y$, $n$))+bold(S) "diag"(bold(k)) bold(phi)(bold(c^n))
 $ <adi-1st-part>
 
-Lygtyje @adi-1st-part[], $bold(c)^*$ žymi sprendinį tarpiniu laiko momentu tarp $n$ ir $n+1$. Verta atkreipti dėmesį, kad difuzijos komponentė yra išreikštinė $y$ ašimi, tačiau neišreikštinė $x$ ašimi -- tai yra ADI metodo specifika, dėl kurios šis metodas gali būti toks greitas ir tikslus. $delta_x^2$ ir $delta_y^2$ žymi diskrečius difuzijos operatorius, kurie operuoja ant diskretaus tinklelio:
+Lygtyje @adi-1st-part[], $bold(c)^*$ žymi sprendinį tarpiniu laiko momentu tarp $n$ ir $n+1$. Verta atkreipti dėmesį, kad difuzijos komponentė yra išreikštinė $y$ ašimi, tačiau neišreikštinė $x$ ašimi -- tai yra ADI metodo specifika, dėl kurios šis metodas gali būti toks greitas ir tikslus. $delta_x^2$ ir $delta_y^2$ žymi diskrečius difuzijos operatorius, kurie veikia diskrečiajame tinklelyje:
 
 $
   delta_x^2[c_(i j)] = c_(i-1,j)-2c_(i j)+c_(i+1,j), quad delta_y^2[c_(i j)] = c_(i,j-1)-2c_(i j)+c_(i,j+1),
@@ -36,7 +36,7 @@ $
   (bold(I)-mu_(y,m)bold(L)_H)c_(m,:,j)^(n+1)&=c^*_(m,:,j)+mu_(x,m)delta_x^2[c^*_(m,:,j)]+bold(R)_(m,:) bold(phi)(bold(c)^*_(:,j)) 
 $ <tridiag-eqs>
 
-Čia $m=1,dots,5$ -- medžiagos indeksas, $i=1,dots,H$ -- eilutės indeksas, $j=1,dots,W$ -- stulpelio indeksas, $a_(i,:)$ žymi $i$-tąją matricos eilutę, o $a_(:,j)$ žymi $j$-ąjį matricos stulpelį. $bold(R) in RR^(5 times 3)$ žymi reakcijos narių koeficientų matricą. $bold(mu_x) = (mu_(x,1), dots, mu_(x,5))$, o $bold(mu_y) = (mu_(y,1), dots, mu_(y,5))$. Verta paminėti, kad $i=0$, $i=H$, $j=0$ ir $j=W$ yra kraštiniai atvejai, kada diskretaus Laplaso operatoriaus veiksmas nebūtų apibrėžtas, nes operatorius reikalautų reikšmių eilutės arba stulpelio, kurie nėra diskrečiame tinklelyje, todėl šiems kraštutiniams atvejams galioja kitokios lygtys, kurios bus apibendrintos išskleistose formulėse @expanded-tridiagonal-eq[]. $bold(L)_N$ žymi $N times N$ dydžio diskrečią Laplaso matricą su Neumano kraštinės sąlygos prielaida:
+Čia $m=1,dots,5$ -- medžiagos indeksas, $i=1,dots,H$ -- eilutės indeksas, $j=1,dots,W$ -- stulpelio indeksas, $a_(i,:)$ žymi $i$-tąją matricos eilutę, o $a_(:,j)$ žymi $j$-ąjį matricos stulpelį. $bold(R) in RR^(5 times 3)$ žymi reakcijos narių koeficientų matricą. $bold(mu_x) = (mu_(x,1), dots, mu_(x,5))$, o $bold(mu_y) = (mu_(y,1), dots, mu_(y,5))$. Verta paminėti, kad $i=0$, $i=H$, $j=0$ ir $j=W$ yra kraštiniai atvejai, kai diskretaus Laplaso operatoriaus veiksmas nebūtų apibrėžtas, nes operatorius reikalautų reikšmių eilutės arba stulpelio, kurie nėra diskrečiame tinklelyje, todėl šiems kraštutiniams atvejams galioja kitokios lygtys, kurios bus apibendrintos išskleistose formulėse @expanded-tridiagonal-eq[]. $bold(L)_N$ žymi $N times N$ dydžio diskrečią Laplaso matricą su Neumano kraštinės sąlygos prielaida:
 
 $
   bold(L)_N = underbrace(mat(
@@ -89,7 +89,7 @@ $
   )
 $ <expanded-tridiagonal-eq>
 
-@expanded-tridiagonal-eq matome iš dalies išskleistas tridiagonalines sistemas, kurios turi formą $bold(A) X = bold(B)$ ir gali būti sprendžiamos naudojant Tomo algoritmą.
+@expanded-tridiagonal-eq matome iš dalies išskleistas tridiagonalines sistemas, kurios yra pavidalo $bold(A) X = bold(B)$ ir gali būti sprendžiamos naudojant Tomo algoritmą.
 
 // == Sprendžiamų sistemų stabilumas
 
