@@ -12,7 +12,7 @@
 
 == Išvados
 
-- Sukurtas modelis ir rastas parametrų rinkinys sugeba atkartoti bendrą reakcijos eigą ir medžiagų masės dalių pasiskirstymą pastebimą eksperimento metu, tačiau skirtumai išlieka pastebimi, modelio apskaičiuotos medžiagų masės dalys gali skirtis iki 3% nuo tikrųjų reikšmių.
+- Sukurtas modelis ir rastas parametrų rinkinys sugeba atkartoti bendrą reakcijos eigą ir medžiagų masės dalių pasiskirstymą, pastebimą eksperimento metu, tačiau skirtumai išlieka pastebimi: modelio apskaičiuotos medžiagų masės dalys gali skirtis iki 3% nuo tikrųjų reikšmių.
 
 - Sukurtas modelis buvo pritaikytas tik galutinėms medžiagų masės dalims prognozuoti, nes eksperimentinių duomenų apie medžiagų masės dalių kitimą reakcijos eigoje nėra.
 

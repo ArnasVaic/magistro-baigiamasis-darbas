@@ -10,7 +10,7 @@
 #let yam = $"Y"_4"Al"_2"O"_9$
 #let yag = $"Y"_3"Al"_5"O"_12$
 
-Tyrimai, kuriuose yra matematiškai modeliuojama kietafazė YAG sintezė @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a remiasi supaprastinta chemine reakcija:
+Tyrimai, kuriuose yra matematiškai modeliuojama kietafazė YAG sintezė @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, remiasi supaprastinta chemine reakcija:
 
 $
   3#it-ox + 5#al-ox arrow.r.long 2#yag ("YAG")
@@ -24,7 +24,7 @@ $
    #al-ox + 3"YAP" & arrow.r.long "YAG" #<reaction:3>
 $ <complex-chemical-reaction>
 
-Remiantis masės veikimo dėsniu (_angl. mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3 galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinę medžiagų masę laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime molinį medžiagų koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
+Remiantis masės veikimo dėsniu (_angl. mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3, galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinę medžiagų masę laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime molinį medžiagų koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
 #let partial-t = var => $ (partial var) / (partial t) $
 $
   #partial-t($q_1$) = -k_1q_1q_2 quad
@@ -73,7 +73,7 @@ kur $bold(S)$ -- stoichiometrinė matrica, $bold(D) = (D_1, D_2, D_3, D_4, D_5)$
 
 == Pradinė ir kraštinė sąlygos
 
-Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios po erdvę ir yra apytiksliai kvadrato formos, dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu m^3$. Reikia pastebėti, kad tyrimų autoriai modeliuodami reakciją daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu m^3$, tokias prielaidas darysime ir mes, kaip parodyta @initial-condition
+Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios po erdvę ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu m^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu m^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition.
 
 #let mixture-pefect() = {
   // draw.set-style(
@@ -159,7 +159,7 @@ Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasCom
   caption: [Kairėje -- oksidų mišinio iliustracija, dalelės pasiskirsčiusios vienodai ir tolygiai. Centre -- idealizuotas mišinio modelis, dalelės yra kvadrato formos ir vienodo dydžio. Dešinėje -- idealizuoto modelio dalis $Omega$ iš vidurinės iliustracijos, kurią modeliuojame. Tamsesnis plotas žymi aliuminio oksido daleles, o šviesesnis -- itrio oksido daleles. Pradinių reagentų molinę koncentraciją pradiniu laiko momentu atitinkamai žymėsime $c^0_1$ (#al-ox) ir $c^0_2$ (#it-ox)],
 ) <initial-condition>
 
-Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės vizualizacija pateikta @boundary-condition
+Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą, matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės vizualizacija pateikta @boundary-condition.
 
 $
   nabla c_i (bold(x), t) dot harpoon(n) = 0, quad (bold(x), t) in partial Omega times [0, T]
