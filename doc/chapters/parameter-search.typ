@@ -185,11 +185,11 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
 
 // #todo[
 //   Key details for the text about @best-params and @best-params-table:
-//   - 5:3 run, best trial of every instance (trial 0, the earlier fit, left out): trials 1319 (ideal), 945 / 1321 / 1263 (random squares $Q_1$ / median / $Q_3$), 1406 / 1277 / 1119 (Perlin). Values are $log_(10)$, $D$ in m#super[2]/s, $k$ in m#super[3]/(mol s). Figure y ranges = search ranges ($D$: $-20 dots -12$, $k$: $-12 dots -6$). Lines only help follow one instance.
-//   - $k$ is pinned down: $k_2 approx 10^(-8.2)$ and $k_3 approx 10^(-9.1 dots -9.4)$ in all 7 instances, $k_1$ within one order ($-8.2 dots -7.2$).
-//   - $D$ spreads over 6–7 orders: $D_1$, $D_2$ between $10^(-17)$ and $10^(-20)$, $D_3$ … $D_5$ between $10^(-12)$ and $10^(-18)$.
+//   - 5:3 run, best trial of every instance (trial 0, the earlier fit, left out): trials 1319 (ideal), 945 / 1321 / 1263 (random squares $Q_1$ / median / $Q_3$), 1406 / 1277 / 1119 (Perlin). Values are $log_(10)$, $D$ in µm#super[2]/s, $k$ in µm#super[3]/(mol s) (the search itself runs in m, +12 / +18 orders). Figure y ranges = search ranges ($D$: $-8 dots 0$, $k$: $6 dots 12$). Lines only help follow one instance.
+//   - $k$ is pinned down: $k_2 approx 10^(9.8)$ and $k_3 approx 10^(8.6 dots 8.9)$ in all 7 instances, $k_1$ within one order ($9.8 dots 10.8$).
+//   - $D$ spreads over 6–7 orders: $D_1$, $D_2$ between $10^(-5)$ and $10^(-8)$, $D_3$ … $D_5$ between $10^0$ and $10^(-6)$.
 //   - Still a common shape: $D_1$, $D_2$ low, $D_3$ high, $D_4$ low, $D_5$ high; the $Q_1$ instances deviate most. Likely each $D$ only has to be on the right side of a threshold, not a specific value.
-//   - $D_3$ sits at the upper search limit ($approx -12.3$ vs $-12$) in 4 instances. Above about $10^(-14)$ the result no longer depends on $D$ (domain mixes faster than it reacts, see `cases.py`), so only "large" is determined.
+//   - $D_3$ sits at the upper search limit ($approx -0.3$ vs $0$) in 4 instances. Above about $10^(-2)$ µm#super[2]/s the result no longer depends on $D$ (domain mixes faster than it reacts, see `cases.py`), so only "large" is determined.
 //   - Argument: the mass fractions after 6 h determine the reaction rates but hardly the diffusion coefficients; $D$ needs other data, e.g. several time points or spatially resolved measurements.
 //   - Script: `py/results/search_visuals/best_params.py`.
 // ]

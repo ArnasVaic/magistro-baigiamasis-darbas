@@ -1,6 +1,6 @@
 # Figures explaining the Perlin noise based initial condition:
 #   perlin-construction.png  - gradients on the lattice -> noise field -> thresholded initial condition
-#   perlin-parameter-grid.png - how the lattice size n and the c1 fraction t shape the initial condition
+#   perlin-parameter-grid.png - how the lattice size n and the c1 fraction alpha shape the initial condition
 
 # %%
 import matplotlib.pyplot as plt
@@ -121,7 +121,7 @@ domain_axes(ax_ic, N, N, pad)
 ax_ic.imshow(mask, extent=extent, origin="lower", cmap=IC_CMAP, vmin=0, vmax=1, interpolation="nearest")
 draw_boundary(ax_ic, noise, np.quantile(noise, 1 - T), N, N, linewidth=0.6)
 draw_frame(ax_ic, N, N)
-ax_ic.set_title(f"(c) Pradinė sąlyga, $t = {T}$")
+ax_ic.set_title(f"(c) Pradinė sąlyga, $\\alpha = {T}$")
 
 fig.savefig(diagrams_dir() / "perlin-construction.png", dpi=300, bbox_inches="tight", pad_inches=0.05)
 plt.show()
@@ -146,7 +146,7 @@ for row, n in enumerate(SIZES):
         draw_frame(ax, n, n)
 
         if row == 0:
-            ax.set_title(f"$t = {t}$")
+            ax.set_title(f"$\\alpha = {t}$")
         if col == 0:
             ax.set_ylabel(f"$n = {n}$", rotation=0, labelpad=18, va="center", color="black")
 

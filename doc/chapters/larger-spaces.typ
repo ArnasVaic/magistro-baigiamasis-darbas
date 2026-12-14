@@ -293,11 +293,11 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
 #figure(
   image("../assets/diagrams/perlin-construction.png", width: 100%),
   caption: [
-    Perlino triukšmu grįstos pradinės sąlygos sudarymas, kai $n = 4$. (a) Atsitiktiniai vienetiniai vektoriai gardelės mazguose. (b) Iš jų gautas triukšmas, juoda linija žymi slenkstį, kuris nustatomas pagal $t$ kvantilio parametrą -- $t=0.5$ padalina visas reikšmes į dvi grupes (lygias pagal plotą). (c) Gauta pradinė sąlyga: baltos sritys žymi medžiagą $c_1$, pilkos -- $c_2$.
+    Perlino triukšmu grįstos pradinės sąlygos sudarymas, kai $n = 4$. (a) Atsitiktiniai vienetiniai vektoriai gardelės mazguose. (b) Iš jų gautas triukšmas, juoda linija žymi slenkstį, kuris nustatomas pagal $alpha$ kvantilio parametrą -- $alpha=0.5$ padalina visas reikšmes į dvi grupes (lygias pagal plotą). (c) Gauta pradinė sąlyga: baltos sritys žymi medžiagą $c_1$, pilkos -- $c_2$.
   ],
 ) <perlin-construction>
 
-@perlin-construction vaizduoja pradinės sąlygos generavimo žingsnius. Pirmasis žingsnis yra paruošti $n times n$ gardelę. Reikėtų atkreipti dėmesį, kad ši gardelė yra daug didesnė nei individualių diskrečių taškų gardelė, kuri naudojama molinei medžiagų koncentracijai modeliuoti diskrečiuose erdvės taškuose. Ši gardelė yra naudojama triukšmo reikšmėms generuoti. Paskutinis žingsnis yra surasti pasirinktą $t$ kvantilį, pagal kurį tuomet triukšmas gali būti padalintas į du nesikertančius plotus, kur $100t$~% ploto sudaro pirmoji medžiaga (aliuminio oksidas), o $100(1-t)$~% antroji medžiaga (itrio oksidas). Triukšmas naudojamas tik plotui padalyti, reagentams naudojamos tos pačios pradinės koncentracijos reikšmės iš @stoichiometric-ratio-derivation[lygties], kurioje buvo išvestas stoichiometrinis medžiagų molių santykis.
+@perlin-construction vaizduoja pradinės sąlygos generavimo žingsnius. Pirmasis žingsnis yra paruošti $n times n$ gardelę. Reikėtų atkreipti dėmesį, kad ši gardelė yra daug didesnė nei individualių diskrečių taškų gardelė, kuri naudojama molinei medžiagų koncentracijai modeliuoti diskrečiuose erdvės taškuose. Ši gardelė yra naudojama triukšmo reikšmėms generuoti. Paskutinis žingsnis yra surasti pasirinktą $alpha$ kvantilį, pagal kurį tuomet triukšmas gali būti padalintas į du nesikertančius plotus, kur $100 alpha$~% ploto sudaro pirmoji medžiaga (aliuminio oksidas), o $100(1-alpha)$~% antroji medžiaga (itrio oksidas). Triukšmas naudojamas tik plotui padalyti, reagentams naudojamos tos pačios pradinės koncentracijos reikšmės iš @stoichiometric-ratio-derivation[lygties], kurioje buvo išvestas stoichiometrinis medžiagų molių santykis.
 
 #figure(
   image("../assets/diagrams/perlin-cell.png", width: 300pt),
@@ -327,12 +327,12 @@ $
 #figure(
   image("../assets/diagrams/perlin-parameter-grid.png", width: 70%),
   caption: [
-    Perlino triukšmu grįstos pradinės sąlygos priklausomybė nuo gardelės dydžio $n$ ir medžiagos $c_1$ užimamos erdvės dalies $t$. Kiekvienoje eilutėje naudojamas tas pats triukšmas, skiriasi tik slenkstis.
+    Perlino triukšmu grįstos pradinės sąlygos priklausomybė nuo gardelės dydžio $n$ ir medžiagos $c_1$ užimamos erdvės dalies $alpha$. Kiekvienoje eilutėje naudojamas tas pats triukšmas, skiriasi tik slenkstis.
   ],
 ) <perlin-parameter-grid>
 
 @perlin-parameter-grid pavaizduota, kaip šio tipo pradinė sąlyga gali kisti priklausomai nuo gardelės dydžio, nei slenksčio reikšmės pasirinkimo. Eksperimentuose gardelės dydį galime pasirinkti priklausomai nuo to, kokio dydžio sritį norime modeliuoti, tačiau slenkstinę reikšmę galime rinktis bet kokią, todėl reikia nustatyti, kaip tai darysime. Nagrinėdami matematinį modelį kartu apibrėžėme stoichiometrinę pradinę sąlygą -- reagentų molių santykis sistemoje turi būti $5 : 3$, norint, kad medžiagos visiškai sureaguotų. Tai galima būtų modeliuoti skirtingais būdais.
-Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molinė koncentracija būtų vienoda, tačiau pagal užimamą plotą pirmos medžiagos būtų atitinkamai daugiau. Tokiu atveju galėtume pasirinkti slenksčio reikšmę $t = 5 / (3 + 5)$. Alternatyva yra naudoti skirtingas koncentracijų reikšmes suteikiant joms tokį pat plotą. Šį metodą taikome modeliuodami kitas pradines sąlygas. Kadangi norime gebėti palyginti sprendinius, gautus naudojant skirtingas pradines sąlygas, šį metodą taikysime ir su šia pradine sąlyga, taigi naudosime $t = 0.5$.
+Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molinė koncentracija būtų vienoda, tačiau pagal užimamą plotą pirmos medžiagos būtų atitinkamai daugiau. Tokiu atveju galėtume pasirinkti slenksčio reikšmę $alpha = 5 / (3 + 5)$. Alternatyva yra naudoti skirtingas koncentracijų reikšmes suteikiant joms tokį pat plotą. Šį metodą taikome modeliuodami kitas pradines sąlygas. Kadangi norime gebėti palyginti sprendinius, gautus naudojant skirtingas pradines sąlygas, šį metodą taikysime ir su šia pradine sąlyga, taigi naudosime $alpha = 0.5$.
 
 === Reakcijos trukmės pasiskirstymas
 
@@ -349,7 +349,7 @@ Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molin
 
 Vienas iš pirmųjų dalykų, kurie išsiskiria @perlin-duration-boxplot, yra tarpkvartiliniai intervalai, kurie augant modeliuojamos erdvės dydžiui greitai traukiasi. Taip galėtų nutikti dėl to, kad Perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. 
 
-Kaip matome @perlin-construction, triukšmo reikšmė taškuose, kurie sutampa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šį pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten, kur Perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilio parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad pusė visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas 0 atžvilgiu, todėl pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
+Kaip matome @perlin-construction, triukšmo reikšmė taškuose, kurie sutampa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šį pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten, kur Perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilio parametrą $alpha=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad pusė visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas 0 atžvilgiu, todėl pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
 
 @perlin-duration-boxplot taip pat matome, kad reakcijos trukmės mediana mažėja, tačiau, kaip ir kitos pradinės sąlygos atveju, artėja prie nusistovėjusios reikšmės. Nėra akivaizdu, kodėl taip yra ir to šiame tyrime nenagrinėsime, tačiau reikėtų atkreipti dėmesį, kad ši problema liečia ir idealią pradinę sąlygą, kurios atveju reakcijos trukmė mažėja labai nežymiai. 
 
