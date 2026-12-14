@@ -16,7 +16,7 @@ Dėl šių priežasčių šiame tyrime naudojamo sprendiklio architektūrai apra
 
 #include "../assets/diagrams/architecture/high-level-arch.typ"
 
-Norint užtikrinti sprendiklio efektyvumą, pagrindinė sprendinį randanti funkcija `solve` ir pagalbinės konfigūracinės konstrukcijos yra patalpintos į vieną modulį `yag_model`, kuris yra įgyvendintas C++ programavimo kalba. Matricoms apdoroti naudojama xtensor @xtensor biblioteka, kuri leidžia konstruoti tingiai vykdomas (_angl. lazy_) išraiškas su matricomis. Norint rasti skaitinį sprendinį, reikia spręsti daugelį tridiagonalinių lygčių sistemų (@expanded-tridiagonal-eq[lygt.]) -- efektyvus šių sistemų sprendimo algoritmo įgyvendinimas yra parašytas C++ modulyje; apie programos greitaveiką kalbėsime atskirame skyriuje. Kiekvienai klasei ir funkcijai, kuri turės būti išoriškai naudojama, yra apibrėžta Python sąsaja (#box[_angl. binding_]). Rezultatų analizė yra vykdoma WSL (_angl. Windows Subsystem for Linux_) arba VU MIF HPC aplinkoje, todėl sprendiklio sąsajos yra sukompiliuojamos į vieną `.so` failą (_angl. shared object_), kurį tiesiogiai gali importuoti Python užrašinės, vykdančios rezultatų analizę.
+Norint užtikrinti sprendiklio efektyvumą, pagrindinė sprendinį randanti funkcija `solve` ir pagalbinės konfigūracinės konstrukcijos yra patalpintos į vieną modulį `yag_model`, kuris yra įgyvendintas C++ programavimo kalba. Matricoms apdoroti naudojama xtensor @xtensor biblioteka, kuri leidžia konstruoti tingiai vykdomas (angl. _lazy_) išraiškas su matricomis. Norint rasti skaitinį sprendinį, reikia spręsti daugelį tridiagonalinių lygčių sistemų (@expanded-tridiagonal-eq[lygt.]) -- efektyvus šių sistemų sprendimo algoritmo įgyvendinimas yra parašytas C++ modulyje; apie programos greitaveiką kalbėsime atskirame skyriuje. Kiekvienai klasei ir funkcijai, kuri turės būti išoriškai naudojama, yra apibrėžta Python sąsaja (#box[angl. _binding_]). Rezultatų analizė yra vykdoma WSL (angl. _Windows Subsystem for Linux_) arba VU MIF HPC aplinkoje, todėl sprendiklio sąsajos yra sukompiliuojamos į vieną `.so` failą (angl. _shared object_), kurį tiesiogiai gali importuoti Python užrašinės, vykdančios rezultatų analizę.
 
 == Sprendiklio sąsaja ir pagrindiniai komponentai
 
@@ -35,10 +35,10 @@ Modelyje naudojame tolygų tinklelį -- horizontalūs ($Delta x$) ir vertikalūs
 
 === Reakcijos stabdis
 
-@simplified-chemical-reaction pavaizduota reakcijos stabdžio sąsaja *`IBrake`* kontroliuoja, kada modelis laikys reakciją pasibaigusią.
+@solver-architecture-diagram pavaizduota reakcijos stabdžio sąsaja *`IBrake`* kontroliuoja, kada modelis laikys reakciją pasibaigusią.
 Modeliuojame reakcijos-difuzijos sistemą, kurioje reagentų reakcijos greitis yra proporcingas kiekiui, dėl šios priežasties nėra laiko momento, kai bus sureagavę visi reagentai -- su šia problema susiduria ir chemikai. Praktikoje turime pasirinkti tokią stabdymo sąlygą, kuri leistų suvaldyti sprendinio paieškos laiką. Turime keletą dažnai naudojamų strategijų:
 
-- Nurodyto laiko stabdis -- pavyzdžiui, reakciją stabdome po 4 simuliacijos valandų
+- Nurodyto laiko stabdis -- pavyzdžiui, reakciją stabdome po 4 simuliacijos valandų.
 - Žingsnių skaičiaus stabdis -- reakciją stabdome tuomet, kai modelis įvykdo nurodytą diskrečių laiko žingsnių skaičių. Šis metodas skiriasi nuo nurodyto laiko stabdžio, nes laiko žingsnio dydis gali kisti.
 - Reagentų masės dalies stabdis -- reakcija stabdoma tuomet, kai bendra reagentų masė pasiekia nedidelį, iš anksto nustatytą, bendros visų reakcijos medžiagų masės procentą.
 
@@ -50,7 +50,7 @@ Stoichiometrinę matricą lemia modeliuojama cheminė reakcija. Dažniausiai tai
 
 @solver-architecture-diagram pavaizduota sprendiklio fiksavimo konfigūracija *`CaptureConfig`* kontroliuoja, kaip, kada ir kur bus saugomi sprendinio kadrai. Pavyzdžiui,
 
-- Laukelis `channels` yra bitų vėliavėlė (_angl. bitflag_), kuri leidžia pasirinkti, kurių medžiagų kadrus norėsime saugoti.
+- Laukelis `channels` yra bitų vėliavėlė (angl. _bitflag_), kuri leidžia pasirinkti, kurių medžiagų kadrus norėsime saugoti.
 - *`IReducer`* yra kadrų agregavimo sąsaja. Šis komponentas gali transformuoti kadro duomenis prieš juos išsaugant. @reducer-diagram yra pavaizduotos keturios realizacijos iš @solver-architecture-diagram ir ryšys tarp jų.
 - *`ISink`* yra saugojimo vietos sąsaja, ji kontroliuoja, kur bus išsaugoti transformuoti sprendinio duomenys. Šiame darbe naudojamos dvi realizacijos -- realizacija, kuri išsaugo duomenis atmintyje (*`InMemorySink`*), ir realizacija, kuri išsaugo duomenis HDF5 formato faile (*`HDF5Sink`*). HDF5 yra plačiai naudojamas failų formatas įvairaus pobūdžio skaitiniams duomenims ir jų metaduomenims saugoti.
 - *`ITrigger`* yra saugojimo momento sąsaja. Šios sąsajos realizacijos kontroliuoja, kada sprendinio kadras bus saugomas. Paprasčiausia šios sąsajos realizacija išsaugo kiekvieną kadrą, tačiau kai diskrečių laiko žingsnių vykdoma labai daug, saugoti kiekvieną kadrą gali būti per brangu. Tokiu atveju naudojamos strategijos, kurios kiekvieną kartą praleidžia $n$ kadrų (*`StrideTrigger`*) arba fiksuoja tik paskutinį reakcijos kadrą (*`LastFrameTrigger`*).

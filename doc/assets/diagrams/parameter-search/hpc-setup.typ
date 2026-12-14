@@ -94,7 +94,7 @@
     )
   },
   caption: [
-    Parametrų paieškos planas naudojant VU MIF HPC infrastruktūrą, P. S. -- pradinė sąlyga, $w_i$ -- žymi darbininkų gijas (_angl. worker threads_). 
+    Parametrų paieškos planas naudojant VU MIF HPC infrastruktūrą, P. S. -- pradinė sąlyga, $w_i$ žymi darbininkų gijas (angl. _worker threads_).
   //   #todo-inline[
   //   Caption: parameter search setup on VU MIF HPC. Key details: SLURM job array of 7 tasks (`script/fit_ic_params_hpc.sh`, `--array=0-6`), one per initial condition (ideal + random squares Q1/median/Q3 + Perlin Q1/median/Q3); each task gets one node, 32 CPUs, 4 h; one Python process with 32 threads ($w_1, ..., w_32$) sharing one Optuna study (TPE sampler, constant liar) and its own journal; 1500 finished trials per study; one trial = 8 parameters $bold(theta)$ → solve for 6 h of simulated time (temperature is not a model input, it only enters through the experiment the loss compares against) → mass fractions $hat(bold(p))$ → loss against the experiment; best parameters of each study written to `best_params.csv`.
   // ]

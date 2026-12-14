@@ -207,5 +207,5 @@
     })
 
   }),
-  caption: [ Reakcijos modelio dinamikos analizė -- kaip trečios medžiagos tankio pasiskirstyme $rho_3$ susiformuoja atsiskyrę žiedai. Įstrižu raštu padengtas plotas žymi erdvę, kurioje yra didžiausias tankis. Paryškintas plotas žymi persidengiančias medžiagų tankių sritis, kuriose reakcija vyksta sparčiausiai. Juodi trikampiai žymi difuzijos kryptį. Kaip ir rezultatuose, #box($rho_i = rho_i (bold(x), t = t_n) = M_i c(bold(x), t = t_n), bold(x) in Omega$) žymi $i$-osios medžiagos tankio pasiskirstymą laiko momentu $t_n$ erdvėje $Omega$ ],
+  caption: [Reakcijos modelio dinamikos analizė -- kaip trečios medžiagos tankio pasiskirstyme $rho_3$ susiformuoja atsiskyrę žiedai. Įstrižu raštu padengtas plotas žymi erdvę, kurioje yra didžiausias tankis. Paryškintas plotas žymi persidengiančias medžiagų tankių sritis, kuriose reakcija vyksta sparčiausiai. Juodi trikampiai žymi difuzijos kryptį. Kaip ir rezultatuose, #box($rho_i = rho_i (bold(x), t = t_n) = M_i c(bold(x), t = t_n), bold(x) in Omega$) žymi $i$-osios medžiagos tankio pasiskirstymą laiko momentu $t_n$ erdvėje $Omega$.],
 ) <non-symmetry-example>

@@ -165,5 +165,5 @@
       realizes(<hdf5>, <sink>),
     )
   },
-  caption: [ UML klasių diagrama, pagrindinės sprendiklio modulio `yag_model` funkcijos `solve` įvestys, konfigūracija ir rezultatas. ],
+  caption: [UML klasių diagrama, pagrindinės sprendiklio modulio `yag_model` funkcijos `solve` įvestys, konfigūracija ir rezultatas.],
 ) <solver-architecture-diagram>

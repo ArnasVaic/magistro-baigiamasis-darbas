@@ -4,7 +4,7 @@
 
 Eksperimentui yra paruošiamas homogeniškas ir stoichiometrinis aliuminio ($"Al"_2"O"_3$) ir itrio ($"Y"_2"O"_3$) oksidų miltelių mišinys, kuris yra kaitinamas krosnyje didesnėje nei 1200 $degree$C temperatūroje kelias dešimtis valandų.
 
-Yra ištirta, kaip galutinio produkto išeiga priklauso nuo dalelių dydžio @kupp2014particle -- nustatyta, kad optimalūs dalelių dydžiai yra 110 nm itrio oksido dalelėms, o aliuminio oksido -- 90 nm. Tokiu atveju, vykdant reakciją 1450 $degree$C temperatūroje galima pasiekti 93% YAG turinio pagal tūrį.
+Yra ištirta, kaip galutinio produkto išeiga priklauso nuo dalelių dydžio @kupp2014particle -- nustatyta, kad optimalūs dalelių dydžiai yra 110 nm itrio oksido dalelėms, o aliuminio oksido -- 90 nm. Tokiu atveju, vykdant reakciją 1450 $degree$C temperatūroje galima pasiekti 93~% YAG turinio pagal tūrį.
 
 Kaitinant mišinį, dalelių paviršių sandūrose pradeda formuotis tarpiniai junginiai -- itrio aliuminio perovskitas (YAP) bei monoklininis itrio aluminatas (YAM), iš kurių galiausiai formuojasi itrio aliuminio granatas (YAG). Jei reakcija vykdoma per žemoje temperatūroje, tarpiniai junginiai YAP ir YAM iki galo nesureaguoja, o tai lemia prastą YAG kristalo kokybę.
 
@@ -18,7 +18,7 @@ Cheminės reakcijos metu produktas formuojasi skirtingų medžiagų dalelių san
 
 Fizikiniai šio modelio parametrai, apibūdinantys medžiagų difuzijos ir reakcijos greičius, buvo nustatyti iš ribotų eksperimentinių duomenų, apibūdinančių reakcijos trukmę taikant kietafazės reakcijos ir zolių-gelių metodus @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009.
 
-Šiuose tyrimuose yra modeliuojama nedidelė erdvės dalis, kurioje telpa viena medžiagos dalelė. Autoriai grindžia tokį pasirinkimą keliais argumentais. Modeliuoti visą fizinę erdvę būtų praktiškai sudėtinga, kadangi kiekviena medžiagos dalelė, kurios tūris yra 1 $mu m^3$, reikalauja daugelio diskrečių taškų, norint tiksliai modeliuoti difuzijos procesą. Taip pat yra teigiama, kad dalelės erdvėje yra išsidėsčiusios atsitiktinai ir tolygiai, todėl reikšmingus rezultatus galima gauti modeliuojant keturis skirtingų dalelių kampus, kurie liečiasi briaunomis. Yra parodyta, kad modeliuojant tokį dalelių išsidėstymą, kuris primena šachmatų lentą, rezultatai smarkiai nesikeičia, jei didiname modeliuojamos erdvės dydį @vaicekauskas2025yag.
+Šiuose tyrimuose yra modeliuojama nedidelė erdvės dalis, kurioje telpa viena medžiagos dalelė. Autoriai grindžia tokį pasirinkimą keliais argumentais. Modeliuoti visą fizinę erdvę būtų praktiškai sudėtinga, kadangi kiekviena medžiagos dalelė, kurios tūris yra 1 $mu"m"^3$, reikalauja daugelio diskrečių taškų, norint tiksliai modeliuoti difuzijos procesą. Taip pat yra teigiama, kad dalelės erdvėje yra išsidėsčiusios atsitiktinai ir tolygiai, todėl reikšmingus rezultatus galima gauti modeliuojant keturis skirtingų dalelių kampus, kurie liečiasi briaunomis. Yra parodyta, kad modeliuojant tokį dalelių išsidėstymą, kuris primena šachmatų lentą, rezultatai smarkiai nesikeičia, jei didiname modeliuojamos erdvės dydį @vaicekauskas2025yag.
 
 #pagebreak()
 
@@ -26,6 +26,6 @@ Vėlesni tyrimai remiasi tokiu pačiu matematiniu modeliu, tačiau integruoja pa
 
 Verta paminėti, kad minėti tyrimai modeliuoja supaprastintą cheminę reakciją, kurios metu YAG formuojasi tiesiogiai iš metalų oksidų. Šiame tyrime konstruosime papildytą matematinį modelį, kuris apima ir tarpinių junginių sintezę.
 
-Straipsniuose @ivanauskasComputationalModellingYAG2009 @mackeviciusCloserLookComputer2012 @ivanauskasModellingSolidState2005a sistema sprendžiama standartiniu Eulerio metodu (_angl. Euler method_), tačiau dviejų dimensijų modeliams egzistuoja efektyvesni metodai, pavyzdžiui, neišreikštinis kintamosios krypties metodas (_angl. alternating direction implicit, ADI_), kurį pritaikius kartu su laiko žingsnio didinimo strategija galima efektyviai modeliuoti eksponentiškai didesnes erdves su tokia pačia diskrečių taškų raiška @vaicekauskas2025yag.
+Straipsniuose @ivanauskasComputationalModellingYAG2009 @mackeviciusCloserLookComputer2012 @ivanauskasModellingSolidState2005a sistema sprendžiama standartiniu Eulerio metodu (angl. _Euler method_), tačiau dviejų dimensijų modeliams egzistuoja efektyvesni metodai, pavyzdžiui, neišreikštinis kintamosios krypties metodas (angl. _alternating direction implicit, ADI_), kurį pritaikius kartu su laiko žingsnio didinimo strategija galima efektyviai modeliuoti eksponentiškai didesnes erdves su tokia pačia diskrečių taškų raiška @vaicekauskas2025yag.
 
 Yra žinoma, kad šioje sintezės reakcijoje formuojasi tarpiniai junginiai -- itrio aliuminio perovskitas (YAP) bei monoklininis itrio aluminatas (YAM) @kupp2014particle, tačiau šis modelis į tai neatsižvelgia. Jei krosnies temperatūra nėra pakankamai aukšta, šie junginiai reakcijos eigoje nedingsta, o tai gerokai sumažina kristalo kokybę.

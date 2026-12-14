@@ -15,10 +15,10 @@ Vienas iš šio tyrimo uždavinių yra surasti fizikinių modelio parametrų rei
   let mark = (start: ">", end: ">", fill: black, scale: 0.7)
 
   draw.line((0, side + pad), (side, side + pad), mark: mark, stroke: 0.75pt)
-  draw.content((side / 2, side + pad), anchor: "south", padding: 0.12, $#um mu m$)
+  draw.content((side / 2, side + pad), anchor: "south", padding: 0.12, $#um mu"m"$)
 
   draw.line((-pad, 0), (-pad, side), mark: mark, stroke: 0.75pt)
-  draw.content((-pad, side / 2), anchor: "east", padding: 0.12, $#um mu m$)
+  draw.content((-pad, side / 2), anchor: "east", padding: 0.12, $#um mu"m"$)
 
   draw.content((side / 2, 0), anchor: "north", padding: 0.25, $n = #n$)
 }
@@ -57,14 +57,14 @@ Vienas iš šio tyrimo uždavinių yra surasti fizikinių modelio parametrų rei
     align: center + bottom,
     ..(1, 2, 4).map(perfect-ic),
   ),
-  caption: [ Padidintos pradinės sąlygos vizualizacija. Idealizuotas homogeniško aliuminio ir itrio oksidų mišinio modelis. Plotų atspalvių skirtumas žymi, kad tai skirtingos medžiagos.],
+  caption: [Padidintos pradinės sąlygos vizualizacija. Idealizuotas homogeniško aliuminio ir itrio oksidų mišinio modelis. Plotų atspalvių skirtumas žymi, kad tai skirtingos medžiagos.],
 ) <larger-initial-condition>
 
 Svarbu pastebėti, kad didinant erdvės dydį atstumas nuo bet kurios dalelės centro iki artimiausio kitos medžiagos dalelės centro išlieka toks pat -- būtent tai lemia, kad reakcija užtrunka beveik tiek pat laiko nepriklausomai nuo modeliuojamos erdvės dydžio, kaip pavaizduota @larger-initial-condition-end-time. Dėl šios priežasties tokiu būdu sukonstruotą pradinę sąlygą vadiname idealia.
 
 #figure(
   image("../assets/diagrams/checkerboard-end-time.png", width: 60%),
-  caption: [ Reakcijos trukmės priklausomybė nuo padidintos pradinės sąlygos dydžio $n$. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=10.0, k_2=5.0, k_3=1.0, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės raiška $40n times 40n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 10^(-4)s$ santykiu $r = 1.001$ iki ribos $Delta t_"max" = 10^(-3)s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
+  caption: [Reakcijos trukmės priklausomybė nuo padidintos pradinės sąlygos dydžio $n$. Naudojami modelio parametrai: $D_i = 10^(-2) mu"m"^2\/"s"$, $k_1=10.0, k_2=5.0, k_3=1.0, "kur" [k_i] = mu"m"^3\/("mol" dot "s")$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu"m"^3$. Naudota diskrečios erdvės raiška $40n times 40n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 10^(-4) "s"$ santykiu $r = 1.001$ iki ribos $Delta t_"max" = 10^(-3) "s"$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10~% pradinės masės.],
 ) <larger-initial-condition-end-time>
 
 == Atsitiktinai išsidėsčiusios idealios dalelės
@@ -136,7 +136,7 @@ Analogiško efekto su pradinėmis sąlygomis, kurios lemtų trumpą reakcijos tr
 
 #figure(
   image("../assets/diagrams/checkerboard-reaction-frames.png"),
-  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama ideali pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama ideali pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs.] 
 ) <ideal-reaction-frames>
 
 @ideal-reaction-frames pirmoje eilutėje matome produktus, kurie tik pradeda formuotis. Svarbu pastebėti, kad reakcijos mechaniką, kurią aptarėme @non-symmetry-example, galima pastebėti ir šiame pavyzdyje. YAM ir YAG pradeda formuotis su tam tikrais trūkumais --
@@ -152,7 +152,7 @@ Taip pat galime pastebėti, kad reagentų medžiagų koncentracijos iš kvadrat�
 
 #figure(
   image("../assets/diagrams/random-squares-duration-points.png"),
-  caption: [Stačiakampinė diagrama pavaizduoti reakcijos trukmės priklausomybėms nuo modeliuojamos erdvės dydžio, kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fizikiniai modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$.]
+  caption: [Stačiakampinė diagrama pavaizduoti reakcijos trukmės priklausomybėms nuo modeliuojamos erdvės dydžio, kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fizikiniai modelio parametrai: $D_i = 10^(-2) mu"m"^2\/"s"$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu"m"^3\/("mol" dot "s")$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu"m"^3$.]
 ) <random-squares-duration-points>
 
 @random-squares-duration-points matome, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau, todėl matome, kad tarpkvartilinis intervalas slenka į dešinę. Tačiau galime pastebėti ir keletą įdomių reiškinių.
@@ -167,7 +167,7 @@ Pavieniai taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su 
 
 #figure(
   image("../assets/diagrams/random-squares-duration-histograms.png"),
-  caption: [ Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės, intervalų skaičius $k=50$. Fizikiniai modelio parametrai sutampa su @random-squares-duration-points ]
+  caption: [Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės, intervalų skaičius $k=50$. Fizikiniai modelio parametrai sutampa su @random-squares-duration-points.]
 ) <random-squares-duration-histograms>
 
 @random-squares-duration-histograms matome tuos pačius duomenis kitu pavidalu. Histogramų vaizdavimas atskleidžia papildomų įdomių detalių. $n=4$ diagramoje matome gana chaotišką pasiskirstymą ir vangiai mažėjančią struktūrą. Didinant erdvės dydį ši problema nyksta -- tolesnės histogramos pasižymi plonėjančiomis uodegomis, net jei ir jų ilgis didėja. Didesnių erdvės dydžių ($n = 12; 16$) histogramos yra gana raiškios ir primena gama skirstinius.
@@ -177,7 +177,7 @@ Naudodami histogramos vizualizavimo būdą atvejais galime prarasti svarbių det
 
 #figure(
   image("../assets/diagrams/random-squares-n4-kde.png"),
-  caption: [ Pasiskirstymo funkcijos aproksimacija, gauta naudojant branduolinio tankio įvertinio metodą (_angl. kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ s (gautas taikant Skoto taisyklę) ]
+  caption: [Pasiskirstymo funkcijos aproksimacija, gauta naudojant branduolinio tankio įvertinio metodą (angl. _kernel density estimate, KDE_). Įvertinys apskaičiuotas reakcijos trukmėms, kai #box($n=4$). Pavaizduoti keli galimi glodinimo parametrai -- $h=14$ s (gautas taikant Skoto taisyklę).]
 ) <random-squares-n4-kde>
 
 
@@ -186,7 +186,7 @@ Norint geriau suprasti, kas vyksta $n=4$ atveju, galime pasinaudoti branduolinio
 
 // #figure(
 //   image("../assets/diagrams/random-squares-end-time-distribution.png", width: 85%),
-//   caption: [ Atsitiktinai išsidėsčiusių idealių dalelių reakcijos trukmės pasiskirstymas skirtingiems dydžiams $n$, kiekvienam dydžiui sumodeliuota po 1000 atsitiktinių konfigūracijų. Viršuje -- branduoliniu tankio įverčiu (_angl. kernel density estimate, KDE_) gautos pasiskirstymo kreivės, apačioje -- kiekvienos konfigūracijos reakcijos trukmė (taškai). Juodos ir brūkšniuotos vertikalios linijos žymi medianas. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės raiška $20n times 20n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 2 dot 10^(-3)s$ santykiu $r = 1.01$ iki ribos $Delta t_"max" = 0.2s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
+//   caption: [ Atsitiktinai išsidėsčiusių idealių dalelių reakcijos trukmės pasiskirstymas skirtingiems dydžiams $n$, kiekvienam dydžiui sumodeliuota po 1000 atsitiktinių konfigūracijų. Viršuje -- branduoliniu tankio įverčiu (_angl. kernel density estimate, KDE_) gautos pasiskirstymo kreivės, apačioje -- kiekvienos konfigūracijos reakcijos trukmė (taškai). Juodos ir brūkšniuotos vertikalios linijos žymi medianas. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/"s"$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot "s")$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės raiška $20n times 20n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 2 dot 10^(-3) "s"$ santykiu $r = 1.01$ iki ribos $Delta t_"max" = 0.2s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10~% pradinės masės.],
 // ) <random-squares-end-time-distribution>
 
 
@@ -251,7 +251,7 @@ Norint geriau suprasti, kas vyksta $n=4$ atveju, galime pasinaudoti branduolinio
     ),
   ),
   caption: [
-    Dažniausių vidutinio atstumo $overline(d)$ reikšmių pavyzdžiai, kai $n = 4$. 
+    Dažniausių vidutinio atstumo $overline(d)$ reikšmių pavyzdžiai, kai $n = 4$.
   ],
 ) <n4-mean-distance-examples>
 
@@ -277,7 +277,7 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
 
 #figure(
   image("../assets/diagrams/random-rectangles-reaction-frames.png"),
-  caption: [Kompiuterinio modelio rezultatas, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs.] 
 ) <random-squares-reaction-frames>
 
 @random-squares-reaction-frames laiko momentu $t=0$ matome atsitiktinai išsidėsčiusias daleles. Svarbu pastebėti, kad skirtingų medžiagų dalelės pradiniu laiko momentu nepersidengia. Laikui bėgant susidarančias struktūras analizuoti nėra taip lengva, kaip @ideal-reaction-frames atveju, tačiau galime pastebėti panašių savybių -- YAM pradeda formuotis kaip tik ten, kur susiduria pradiniai reagentai. Tai gerai matyti laiko momentu $t= 7" s"$. Dėl YAP sintezės YAM nesugeba pasiekti $"Al"_2 "O"_3$ šaltinių gilumų, todėl difuzija vyksta tik į tas vietas, kur yra $"Y"_2 "O"_3$ ir galiausiai YAM struktūra tampa labai panaši į $"Y"_2 "O"_3$. Tai matyti laiko momentu $t = 27" s"$. YAP medžiagos sintezės eiga labai panaši, todėl rezultatas galutiniu laiko momentu $t=137" s"$ taip pat panašus į YAM. YAG išsiskiria tuo, kad nebereaguoja, todėl reakcijos metu susidariusios juostos simetriškai difunduoja ir į abi juostos puses.
@@ -297,7 +297,7 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
   ],
 ) <perlin-construction>
 
-@perlin-construction vaizduoja pradinės sąlygos generavimo žingsnius. Pirmasis žingsnis yra paruošti $n times n$ gardelę. Reikėtų atkreipti dėmesį, kad ši gardelė yra daug didesnė nei individualių diskrečių taškų gardelė, kuri naudojama molinei medžiagų koncentracijai modeliuoti diskrečiuose erdvės taškuose. Ši gardelė yra naudojama triukšmo reikšmėms generuoti. Paskutinis žingsnis yra surasti pasirinktą $t$ kvantilį, pagal kurį tuomet triukšmas gali būti padalintas į du nesikertančius plotus, kur $100t$% ploto sudaro pirmoji medžiaga (aliuminio oksidas), o $100(1-t)$% antroji medžiaga (itrio oksidas). Triukšmas naudojamas tik plotui padalyti, reagentams naudojamos tos pačios pradinės koncentracijos reikšmės iš @stoichiometric-ratio-derivation[lygties], kurioje buvo išvestas stoichiometrinis medžiagų molių santykis.
+@perlin-construction vaizduoja pradinės sąlygos generavimo žingsnius. Pirmasis žingsnis yra paruošti $n times n$ gardelę. Reikėtų atkreipti dėmesį, kad ši gardelė yra daug didesnė nei individualių diskrečių taškų gardelė, kuri naudojama molinei medžiagų koncentracijai modeliuoti diskrečiuose erdvės taškuose. Ši gardelė yra naudojama triukšmo reikšmėms generuoti. Paskutinis žingsnis yra surasti pasirinktą $t$ kvantilį, pagal kurį tuomet triukšmas gali būti padalintas į du nesikertančius plotus, kur $100t$~% ploto sudaro pirmoji medžiaga (aliuminio oksidas), o $100(1-t)$~% antroji medžiaga (itrio oksidas). Triukšmas naudojamas tik plotui padalyti, reagentams naudojamos tos pačios pradinės koncentracijos reikšmės iš @stoichiometric-ratio-derivation[lygties], kurioje buvo išvestas stoichiometrinis medžiagų molių santykis.
 
 #figure(
   image("../assets/diagrams/perlin-cell.png", width: 300pt),
@@ -331,7 +331,7 @@ $
   ],
 ) <perlin-parameter-grid>
 
-@perlin-parameter-grid pavaizduota, kaip šio tipo pradinė sąlyga gali kisti priklausomai nuo gardelės dydžio, nei slenksčio reikšmės pasirinkimo. Eksperimentuose gardelės dydį galime pasirinkti priklausomai nuo to, kokio dydžio sritį norime modeliuoti, tačiau slenkstinę reikšmę galime rinktis bet kokią, todėl reikia nustatyti, kaip tai darysime. Nagrinėdami matematinį modelį kartu apibrėžėme stoichiometrinę pradinę sąlygą -- reagentų molių santykis sistemoje turi būti 5:3, norint, kad medžiagos visiškai sureaguotų. Tai galima būtų modeliuoti skirtingais būdais.
+@perlin-parameter-grid pavaizduota, kaip šio tipo pradinė sąlyga gali kisti priklausomai nuo gardelės dydžio, nei slenksčio reikšmės pasirinkimo. Eksperimentuose gardelės dydį galime pasirinkti priklausomai nuo to, kokio dydžio sritį norime modeliuoti, tačiau slenkstinę reikšmę galime rinktis bet kokią, todėl reikia nustatyti, kaip tai darysime. Nagrinėdami matematinį modelį kartu apibrėžėme stoichiometrinę pradinę sąlygą -- reagentų molių santykis sistemoje turi būti $5 : 3$, norint, kad medžiagos visiškai sureaguotų. Tai galima būtų modeliuoti skirtingais būdais.
 Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molinė koncentracija būtų vienoda, tačiau pagal užimamą plotą pirmos medžiagos būtų atitinkamai daugiau. Tokiu atveju galėtume pasirinkti slenksčio reikšmę $t = 5 / (3 + 5)$. Alternatyva yra naudoti skirtingas koncentracijų reikšmes suteikiant joms tokį pat plotą. Šį metodą taikome modeliuodami kitas pradines sąlygas. Kadangi norime gebėti palyginti sprendinius, gautus naudojant skirtingas pradines sąlygas, šį metodą taikysime ir su šia pradine sąlyga, taigi naudosime $t = 0.5$.
 
 === Reakcijos trukmės pasiskirstymas
@@ -370,7 +370,7 @@ Atvejis, kai $n=12$, atrodo kiek neįprastai dėl alternuojančių stulpelių, t
 
 #figure(
   image("../assets/diagrams/perlin-reaction-frames.png"),
-  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama Perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama Perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs.] 
 ) <perlin-reaction-frames>
 
 Visos įžvalgos, kurias padarėme su @ideal-reaction-frames ir @random-squares-reaction-frames, galioja ir @perlin-reaction-frames. Vienintelis požymis, kuriuo išsiskiria šis pradinės sąlygos modelis, yra sudėtingesnė ir detalesnė struktūra, kuri atsiranda dėl konstrukcijos metodo. Tai lemia ir gerokai sumažėjusią reakcijos trukmę. 

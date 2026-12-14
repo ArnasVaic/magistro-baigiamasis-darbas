@@ -24,7 +24,7 @@ $
    #al-ox + 3"YAP" & arrow.r.long "YAG" #<reaction:3>
 $ <complex-chemical-reaction>
 
-Remiantis masės veikimo dėsniu (_angl. mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3, galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinį medžiagų kiekį laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime medžiagų molinės koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
+Remiantis masės veikimo dėsniu (angl. _mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3, galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinį medžiagų kiekį laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime medžiagų molinės koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
 #let partial-t = var => $ (partial var) / (partial t) $
 $
   #partial-t($q_1$) = -k_1q_1q_2 quad
@@ -73,7 +73,7 @@ kur $bold(S)$ -- stoichiometrinė matrica, $bold(D) = (D_1, D_2, D_3, D_4, D_5)$
 
 == Pradinė ir kraštinė sąlygos
 
-Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios erdvėje ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu m^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu m^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition.
+Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios erdvėje ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu"m"^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu"m"^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition.
 
 #let mixture-pefect() = {
   // draw.set-style(
@@ -152,11 +152,11 @@ Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasCom
       draw.content((1, 3), $c^0_2$)
       draw.content((3, 1), $c^0_2$)
 
-      draw.content((2, -0.6), $1 mu m$)
-      draw.content((-0.7, 2), $1 mu m$)
+      draw.content((2, -0.6), $1 mu"m"$)
+      draw.content((-0.7, 2), $1 mu"m"$)
     }),
   ),
-  caption: [Kairėje -- oksidų mišinio iliustracija, dalelės pasiskirsčiusios vienodai ir tolygiai. Centre -- idealizuotas mišinio modelis, dalelės yra kvadrato formos ir vienodo dydžio. Dešinėje -- idealizuoto modelio dalis $Omega$ iš vidurinės iliustracijos, kurią modeliuojame. Tamsesnis plotas žymi aliuminio oksido daleles, o šviesesnis -- itrio oksido daleles. Pradinių reagentų molinę koncentraciją pradiniu laiko momentu atitinkamai žymėsime $c^0_1$ (#al-ox) ir $c^0_2$ (#it-ox)],
+  caption: [Kairėje -- oksidų mišinio iliustracija, dalelės pasiskirsčiusios vienodai ir tolygiai. Centre -- idealizuotas mišinio modelis, dalelės yra kvadrato formos ir vienodo dydžio. Dešinėje -- idealizuoto modelio dalis $Omega$ iš vidurinės iliustracijos, kurią modeliuojame. Šviesesnis plotas žymi aliuminio oksido daleles, o tamsesnis -- itrio oksido daleles. Pradinių reagentų molinę koncentraciją pradiniu laiko momentu atitinkamai žymėsime $c^0_1$ (#al-ox) ir $c^0_2$ (#it-ox).],
 ) <initial-condition>
 
 Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą, matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės vizualizacija pateikta @boundary-condition.
@@ -219,7 +219,7 @@ $ <math-boundary-cond>
       "south-arrow.end",
       anchor: "south-east",
       padding: (0.3, 0.3),
-      $partial/ (partial x) c_i = 0$,
+      $partial/ (partial y) c_i = 0$,
     )
 
     draw.line(
@@ -233,7 +233,7 @@ $ <math-boundary-cond>
       "north-arrow.end",
       anchor: "north-east",
       padding: (0.3, 0.3),
-      $partial/ (partial x) c_i = 0$,
+      $partial/ (partial y) c_i = 0$,
     )
 
     draw.content((1.25 / 2, 1.25 / 2), $c^0_1$)
