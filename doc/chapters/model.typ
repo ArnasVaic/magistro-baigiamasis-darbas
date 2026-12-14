@@ -24,7 +24,7 @@ $
    #al-ox + 3"YAP" & arrow.r.long "YAG" #<reaction:3>
 $ <complex-chemical-reaction>
 
-Remiantis masės veikimo dėsniu (_angl. mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3, galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinę medžiagų masę laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime molinį medžiagų koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
+Remiantis masės veikimo dėsniu (_angl. mass action law_) ir cheminėmis reakcijomis @reaction:1 @reaction:2 @reaction:3, galime sudaryti diferencialines lygtis, kurios nusako, kaip molinis medžiagų kiekis kinta su laiku. Molinį medžiagų kiekį laiko momentu $t$ žymėsime taip: $q_1 (#al-ox)$, $q_2 (#it-ox)$, $q_3 ("YAM")$, $q_4 ("YAP")$, $q_5 ("YAG")$, čia $q_i = q_i (t)$. Analogiškai žymėsime medžiagų molinės koncentracijos pasiskirstymą erdvėje $c_i = c_i (bold(x), t)$. Iš @reaction:1 gauname:
 #let partial-t = var => $ (partial var) / (partial t) $
 $
   #partial-t($q_1$) = -k_1q_1q_2 quad
@@ -69,7 +69,7 @@ $
   bold(phi)(bold(c)) = vec(c_1 c_2, c_1 c_3, c_1 c_4)
 $ <compact-model-and-related-notation>
 
-kur $bold(S)$ -- stoichiometrinė matrica, $bold(D) = (D_1, D_2, D_3, D_4, D_5)$, o $"diag"(bold(a))$ yra funkcija, kuri iš vektoriaus $bold(a)$ elementų sukonstruoja diagonalią matricą.
+kur $bold(S)$ -- stoichiometrinė matrica, $bold(D) = (D_1, D_2, D_3, D_4, D_5)$, o $"diag"(bold(a))$ yra funkcija, kuri iš vektoriaus $bold(a)$ elementų sukonstruoja įstrižainę matricą.
 
 == Pradinė ir kraštinė sąlygos
 
@@ -244,7 +244,7 @@ $ <math-boundary-cond>
   caption: [Modeliuojamai kvadratinei sričiai pritaikyta Neumano kraštinė sąlyga.],
 ) <boundary-condition>
 
-Verta paminėti, kad pradinėje sąlygoje naudojamos pradinių medžiagų molinės koncentracijos $c^0_1$ ir $c^0_2$ atitinka stoichiometrinę sąlygą -- šių medžiagų santykis toks, kad reakcijos eigoje abi medžiagos visiškai sureaguotų. Šis santykis yra $5 : 3$, jis gali būti išvestas iš supaprastintos cheminės reakcijos @simplified-chemical-reaction[lygt.] arba iš visų cheminių lygčių @complex-chemical-reaction[]. Konkrečias $c^0_1$ ir $c^0_2$ reikšmes galime pasirinkti pagal fizinių medžiagų tankius ir molines mases:
+Verta paminėti, kad pradinėje sąlygoje naudojamos pradinių medžiagų molinės koncentracijos $c^0_1$ ir $c^0_2$ atitinka stoichiometrinę sąlygą -- šių medžiagų santykis toks, kad reakcijos eigoje abi medžiagos visiškai sureaguotų. Šis santykis yra $5 : 3$, jis gali būti išvestas iš supaprastintos cheminės reakcijos @simplified-chemical-reaction[lygt.] arba iš visų cheminių lygčių @complex-chemical-reaction[]. Konkrečias $c^0_1$ ir $c^0_2$ reikšmes galime pasirinkti pagal medžiagų tankius ir molines mases:
 
 $
   c^0_1 = c_(#al-ox) = rho_(#al-ox) / M_(#al-ox) = (3.987 " g cm"^(-3)) / (101.96 " g mol"^(-1)) = 3.91 times 10^(-14) "mol" / (mu"m"^3)\

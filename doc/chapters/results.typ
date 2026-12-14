@@ -4,7 +4,7 @@
 
 #figure(
   image("../assets/diagrams/const-mass.png"),
-  caption: [Skaitinio modelio rezultatai. Medžiagų masių procentinių dalių evoliucija laike. Naudota diskrečios erdvės rezoliucija $40 times 40$, $Delta x = Delta y approx 2.5 times 10^(-2) mu m$, laiko žingsnis -- pastovus $Delta t = 10^(-4)s$, o visas reakcijos laikas $T=10s$. Modelio parametrai $D_i = 10^(-2) mu m^2\/s$, $k_1=10.0, k_2=5.0, k_3=1.0, "kur" [k_i] = mu m^3\/("mol" dot s)$. ],
+  caption: [Skaitinio modelio rezultatai. Medžiagų masių procentinių dalių evoliucija laike. Naudota diskrečios erdvės raiška $40 times 40$, $Delta x = Delta y approx 2.5 times 10^(-2) mu m$, laiko žingsnis -- pastovus $Delta t = 10^(-4)s$, o visas reakcijos laikas $T=10s$. Modelio parametrai $D_i = 10^(-2) mu m^2\/s$, $k_1=10.0, k_2=5.0, k_3=1.0, "kur" [k_i] = mu m^3\/("mol" dot s)$. ],
 ) <const-mass>
 
 #let it-ox = $"Y"_2"O"_3$
@@ -33,7 +33,7 @@ $
 
 == Supaprastinto modelio rezultatų verifikavimas
 
-Vienas iš šio modelio architektūros privalumų -- naudotojas, dirbantis su sprendėjo API, turi galimybę savo nuožiūra pasirinkti stoichiometrinę matricą, kuri bus naudojama sprendiniui rasti. Tai leidžia modeliuoti ne tik papildytą YAG sintezės uždavinį, kurį nagrinėjame šiame tyrime, bet ir panašias sistemas, pavyzdžiui, anksčiau minėtą supaprastintą YAG sintezės modelį (@simplified-chemical-reaction[lygt.]), kurio stoichiometrinė matrica atrodytų taip:
+Vienas iš šio modelio architektūros privalumų -- naudotojas, dirbantis su sprendiklio API, turi galimybę savo nuožiūra pasirinkti stoichiometrinę matricą, kuri bus naudojama sprendiniui rasti. Tai leidžia modeliuoti ne tik papildytą YAG sintezės uždavinį, kurį nagrinėjame šiame tyrime, bet ir panašias sistemas, pavyzdžiui, anksčiau minėtą supaprastintą YAG sintezės modelį (@simplified-chemical-reaction[lygt.]), kurio stoichiometrinė matrica atrodytų taip:
 
 $
   bold(S) = mat(-5, 0, 0; -3, 0, 0; 0, 0, 0; 0, 0, 0; 2, 0, 0)
@@ -43,21 +43,21 @@ Tai gali būti naudinga norint patikrinti, ar konstruojamo modelio rezultatai at
 
 #figure(
   image("../assets/diagrams/simplified_reaction_dynamics_example.png", width: 75%),
-  caption: [ Modelio rezultatai, kai naudojama supaprastinto cheminio modelio stoichiometrinė matrica. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio rezoliucija $W = H = 100,$ o $Delta x = Delta y = 1/99$.],
+  caption: [ Modelio rezultatai, kai naudojama supaprastinto cheminio modelio stoichiometrinė matrica. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio raiška $W = H = 100,$ o $Delta x = Delta y = 1/99$.],
 ) <simplified-frame-example>
 
 Rezultatai, matomi @simplified-frame-example, sutampa su prieš tai pateiktu reakcijos aprašymu. Taip pat galime pastebėti tam tikrų simetrijų, kurias lemia pasirinkta pradinė sąlyga. Jei laikysime, kad taškas (0, 0) žymi srities centrą, tuomet produkto tankio pasiskirstymas visais laiko momentais yra simetriškas tiesių $x=0, y=0, y=x, y=-x$ atžvilgiu.
 
 // TODO: ar išeina gauti identiškus pabaigos laiko rezultatus?
 
-== Išplėsto modelio rezultatai ir reakcijos dinamika
+== Papildyto modelio rezultatai ir reakcijos dinamika
 
 #figure(
   image("../assets/diagrams/frame_example_transposed.png"),
-  caption: [Modelio rezultatai, kai naudojama išplėsta stoichiometrinė matrica $bold(S)$ iš @compact-model-and-related-notation[lygt.]. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio rezoliucija $W = H = 100,$ o $Delta x = Delta y = 1/99$. ],
+  caption: [Modelio rezultatai, kai naudojama papildyto modelio stoichiometrinė matrica $bold(S)$ iš @compact-model-and-related-notation[lygt.]. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio raiška $W = H = 100,$ o $Delta x = Delta y = 1/99$. ],
 ) <frame-example>
 
-@frame-example matome modelio rezultatus, kai naudojama pilna stoichiometrinė matrica. Šiuo atveju modelio rezultatas yra penkių medžiagų tankio pasiskirstymo istorija laike. Modelio parametrai šiam (kaip ir ankstesniam) pavyzdžiui yra parinkti atsitiktiniu būdu norint pademonstruoti reakcijoje slypinčią dinamiką. Kadangi parametrų fiziniai matai pavyzdyje neturi prasmės, tankio reikšmių amplitudę žyminčios spalvų juostos (_angl. colorbars_) matavimo vienetų neturi.
+@frame-example matome modelio rezultatus, kai naudojama papildyto modelio stoichiometrinė matrica. Šiuo atveju modelio rezultatas yra penkių medžiagų tankio pasiskirstymo istorija laike. Modelio parametrai šiam (kaip ir ankstesniam) pavyzdžiui yra parinkti atsitiktiniu būdu norint pademonstruoti reakcijoje slypinčią dinamiką. Kadangi parametrų fiziniai matai pavyzdyje neturi prasmės, tankio reikšmių amplitudę žyminčios spalvų juostos (_angl. colorbars_) matavimo vienetų neturi.
 
 Šį modelio rezultatą galime lyginti su prieš tai pateiktu pavyzdžiu @const-mass, kuriame matome tik masės dalies kitimą laikui bėgant. Pirmuoju pavaizduotu laiko momentu (pirma eilutė) YAP, YAM ir YAG medžiagų beveik nėra arba jos tik pradeda formuotis. Laikui bėgant šios medžiagos difunduoja ir reaguoja tik tarpusavyje, formuodamos tarpinius (YAM, YAP) ir galutinį (YAG) produktus.
 

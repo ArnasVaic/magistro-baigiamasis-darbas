@@ -3,11 +3,11 @@
 
 = Didesnių erdvių modeliavimas <larger-spaces>
 
-Vienas iš šio tyrimo uždavinių yra surasti fizinių modelio parametrų reikšmes. Iki šiol pristatyti rezultatai buvo gauti modeliuojant mažą erdvės sritį, kuri, kaip jau minėta, yra labai idealizuota ir gali lemti, kad rasti parametrai nebus tokie tikslūs, kokie galėtų būti. Dėl to apsvarstysime ir kitokias, didesnes pradines sąlygas. 
+Vienas iš šio tyrimo uždavinių yra surasti fizikinių modelio parametrų reikšmes. Iki šiol pristatyti rezultatai buvo gauti modeliuojant mažą erdvės sritį, kuri, kaip jau minėta, yra labai idealizuota ir gali lemti, kad rasti parametrai nebus tokie tikslūs, kokie galėtų būti. Dėl to apsvarstysime ir kitokias, didesnes pradines sąlygas. 
 
 == Ideali pradinė sąlyga
 
-Šis pavadinimas apibūdina tą pačią pradinę sąlygą, kurią demonstravome iki šiol neapsiribojant mažu plotu. Pradinės sąlygos sukonstruotos tokiu būdu, kaip pavaizduota @larger-initial-condition, turi privalumą -- jos yra deterministiškos ir, kaip pastebi straipsnių autoriai @ivanauskasComputationalModellingYAG2009, jos yra periodinės, todėl ir užtenka modeliuoti mažiausiąją sritį, kur $n=1$. Šis privalumas yra aktualus tik tada, jei bandome sutaupyti skaičiavimo resursų, tačiau analitine prasme deterministiška pradinė sąlyga nėra ypač įdomi.
+Šis pavadinimas apibūdina tą pačią pradinę sąlygą, kurią demonstravome iki šiol neapsiribojant mažu plotu. Pradinės sąlygos sukonstruotos tokiu būdu, kaip pavaizduota @larger-initial-condition, turi privalumą -- jos yra deterministinės ir, kaip pastebi straipsnių autoriai @ivanauskasComputationalModellingYAG2009, jos yra periodinės, todėl ir užtenka modeliuoti mažiausiąją sritį, kur $n=1$. Šis privalumas yra aktualus tik tada, jei bandome sutaupyti skaičiavimo resursų, tačiau analitine prasme deterministinė pradinė sąlyga nėra ypač įdomi.
 
 // Width and height arrows of length um and the n label around a square panel
 #let ic-labels(side, um, n) = {
@@ -64,12 +64,12 @@ Svarbu pastebėti, kad didinant erdvės dydį atstumas nuo bet kurios dalelės c
 
 #figure(
   image("../assets/diagrams/checkerboard-end-time.png", width: 60%),
-  caption: [ Reakcijos trukmės priklausomybė nuo padidintos pradinės sąlygos dydžio $n$. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=10.0, k_2=5.0, k_3=1.0, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės rezoliucija $40n times 40n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 10^(-4)s$ santykiu $r = 1.001$ iki ribos $Delta t_"max" = 10^(-3)s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
+  caption: [ Reakcijos trukmės priklausomybė nuo padidintos pradinės sąlygos dydžio $n$. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=10.0, k_2=5.0, k_3=1.0, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės raiška $40n times 40n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 10^(-4)s$ santykiu $r = 1.001$ iki ribos $Delta t_"max" = 10^(-3)s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
 ) <larger-initial-condition-end-time>
 
 == Atsitiktinai išsidėsčiusios idealios dalelės
 
-Pirmasis bandymas modeliuoti nedeterministišką pradinę sąlygą yra artimas idealiai pradinei sąlygai. Šiuo atveju atsisakome dydžio ribojimo, tačiau taip pat atsisakome ir prielaidos, kad dalelės tolygiai pasiskirsčiusios erdvėje -- leidžiame joms pasiskirstyti visiškai atsitiktiniu būdu, kaip pavaizduota @random-squares-initial-condition.
+Pirmasis bandymas modeliuoti nedeterministinę pradinę sąlygą yra artimas idealiai pradinei sąlygai. Šiuo atveju atsisakome dydžio ribojimo, tačiau taip pat atsisakome ir prielaidos, kad dalelės tolygiai pasiskirsčiusios erdvėje -- leidžiame joms pasiskirstyti visiškai atsitiktiniu būdu, kaip pavaizduota @random-squares-initial-condition.
 
 // Real arrangements of the random_rectangles builder (seed 0): one string per row from the
 // bottom, 0 is a c1 particle and 1 a c2 particle. n particles of 1 um per side
@@ -152,12 +152,12 @@ Taip pat galime pastebėti, kad reagentų medžiagų koncentracijos iš kvadrat�
 
 #figure(
   image("../assets/diagrams/random-squares-duration-points.png"),
-  caption: [Stačiakampinė diagrama pavaizduoti reakcijos trukmės priklausomybėms nuo modeliuojamos erdvės dydžio, kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fiziniai modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$.]
+  caption: [Stačiakampinė diagrama pavaizduoti reakcijos trukmės priklausomybėms nuo modeliuojamos erdvės dydžio, kai modeliuojamas atsitiktinis idealių dalelių išdėstymas. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Visiems bandymams naudoti fizikiniai modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$.]
 ) <random-squares-duration-points>
 
 @random-squares-duration-points matome, kad idealią pradinę sąlygą su kiekvienu erdvės dydžiu atsitiktinai sutikti darosi vis sunkiau, todėl matome, kad tarpkvartilinis intervalas slenka į dešinę. Tačiau galime pastebėti ir keletą įdomių reiškinių.
 
-Akivaizdu, kad atsitiktinumas turi didelį poveikį reakcijos trukmei. Net ir didžiausioje modeliuotoje pradinėje sąlygoje ($n=16$) tarpkvantilinis intervalas siekia nuo 123 iki 218 sekundžių. Modeliavimo požiūriu, tai nėra ypač palanki savybė -- norėdami gauti statistiškai patikimų rezultatų, turėtume atlikti daug bandymų.
+Akivaizdu, kad atsitiktinumas turi didelį poveikį reakcijos trukmei. Net ir didžiausioje modeliuotoje pradinėje sąlygoje ($n=16$) tarpkvartilinis intervalas siekia nuo 123 iki 218 sekundžių. Modeliavimo požiūriu, tai nėra ypač palanki savybė -- norėdami gauti statistiškai patikimų rezultatų, turėtume atlikti daug bandymų.
 
 Kita vertus, reakcijos trukmės mediana (vertikali linija arti stačiakampio centro) artėja prie nusistovėjusios reikšmės. Tai rodo, kad didesnio erdvės dydžio pasirinkimas šiai pradinei sąlygai nesuteikia ypatingų savybių, dėl kurių reakcijos trukmės mediana pradėtų reikšmingai keistis. Todėl, norint sumažinti atsitiktinumo poveikį, užtektų pasirinkti pakankamai didelį $n$.
 
@@ -167,7 +167,7 @@ Pavieniai taškai rodo, kad nors ir retai, tačiau nepalankūs egzemplioriai su 
 
 #figure(
   image("../assets/diagrams/random-squares-duration-histograms.png"),
-  caption: [ Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės, intervalų skaičius $k=50$. Fiziniai modelio parametrai sutampa su @random-squares-duration-points ]
+  caption: [ Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$, kai modeliuojamos atsitiktinai išsidėsčiusios idealios dalelės, intervalų skaičius $k=50$. Fizikiniai modelio parametrai sutampa su @random-squares-duration-points ]
 ) <random-squares-duration-histograms>
 
 @random-squares-duration-histograms matome tuos pačius duomenis kitu pavidalu. Histogramų vaizdavimas atskleidžia papildomų įdomių detalių. $n=4$ diagramoje matome gana chaotišką pasiskirstymą ir vangiai mažėjančią struktūrą. Didinant erdvės dydį ši problema nyksta -- tolesnės histogramos pasižymi plonėjančiomis uodegomis, net jei ir jų ilgis didėja. Didesnių erdvės dydžių ($n = 12; 16$) histogramos yra gana raiškios ir primena gama skirstinius.
@@ -186,7 +186,7 @@ Norint geriau suprasti, kas vyksta $n=4$ atveju, galime pasinaudoti branduolinio
 
 // #figure(
 //   image("../assets/diagrams/random-squares-end-time-distribution.png", width: 85%),
-//   caption: [ Atsitiktinai išsidėsčiusių idealių dalelių reakcijos trukmės pasiskirstymas skirtingiems dydžiams $n$, kiekvienam dydžiui sumodeliuota po 1000 atsitiktinių konfigūracijų. Viršuje -- branduoliniu tankio įverčiu (_angl. kernel density estimate, KDE_) gautos pasiskirstymo kreivės, apačioje -- kiekvienos konfigūracijos reakcijos trukmė (taškai). Juodos ir brūkšniuotos vertikalios linijos žymi medianas. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės rezoliucija $20n times 20n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 2 dot 10^(-3)s$ santykiu $r = 1.01$ iki ribos $Delta t_"max" = 0.2s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
+//   caption: [ Atsitiktinai išsidėsčiusių idealių dalelių reakcijos trukmės pasiskirstymas skirtingiems dydžiams $n$, kiekvienam dydžiui sumodeliuota po 1000 atsitiktinių konfigūracijų. Viršuje -- branduoliniu tankio įverčiu (_angl. kernel density estimate, KDE_) gautos pasiskirstymo kreivės, apačioje -- kiekvienos konfigūracijos reakcijos trukmė (taškai). Juodos ir brūkšniuotos vertikalios linijos žymi medianas. Naudojami modelio parametrai: $D_i = 10^(-2) mu m^2\/s$, $k_1=1.0, k_2=0.5, k_3=0.1, "kur" [k_i] = mu m^3\/("mol" dot s)$, pradinės koncentracijos $c^0_1 = 5$ ir $c^0_2 = 3 "mol"\/mu m^3$. Naudota diskrečios erdvės raiška $20n times 20n$, laiko žingsnis -- geometriškai didėjantis nuo $Delta t_0 = 2 dot 10^(-3)s$ santykiu $r = 1.01$ iki ribos $Delta t_"max" = 0.2s$. Reakcija laikoma pasibaigusia, kai reagentų masė sumažėja iki 10% pradinės masės.],
 // ) <random-squares-end-time-distribution>
 
 
@@ -293,20 +293,20 @@ Reakcijos trukmės pasiskirstymai, kurie konstruojami naudojant didesnį $n$ (@r
 #figure(
   image("../assets/diagrams/perlin-construction.png", width: 100%),
   caption: [
-    Perlino triukšmu grįstos pradinės sąlygos sudarymas, kai $n = 4$. (a) Atsitiktiniai vienetiniai vektoriai gardelės mazguose. (b) Iš jų gautas triukšmas, juoda linija žymi slenkstį, kuris nustatomas pagal $t$ kvantilės parametrą -- $t=0.5$ padalina visas reikšmes į dvi grupes (lygias pagal plotą). (c) Gauta pradinė sąlyga: baltos sritys žymi medžiagą $c_1$, pilkos -- $c_2$.
+    Perlino triukšmu grįstos pradinės sąlygos sudarymas, kai $n = 4$. (a) Atsitiktiniai vienetiniai vektoriai gardelės mazguose. (b) Iš jų gautas triukšmas, juoda linija žymi slenkstį, kuris nustatomas pagal $t$ kvantilio parametrą -- $t=0.5$ padalina visas reikšmes į dvi grupes (lygias pagal plotą). (c) Gauta pradinė sąlyga: baltos sritys žymi medžiagą $c_1$, pilkos -- $c_2$.
   ],
 ) <perlin-construction>
 
-@perlin-construction vaizduoja pradinės sąlygos generavimo žingsnius. Pirmasis žingsnis yra paruošti $n times n$ gardelę. Reikėtų atkreipti dėmesį, kad ši gardelė yra daug didesnė nei individualių diskrečių taškų gardelė, kuri naudojama molinei medžiagų koncentracijai modeliuoti diskrečiuose erdvės taškuose. Ši gardelė yra naudojama triukšmo reikšmėms generuoti. Paskutinis žingsnis yra surasti pasirinktą $t$ kvantilę, pagal kurią tuomet triukšmas gali būti padalintas į du nesikertančius plotus, kur $100t$% ploto sudaro pirmoji medžiaga (aliuminio oksidas), o $100(1-t)$% antroji medžiaga (itrio oksidas). Triukšmas naudojamas tik plotui padalyti, reagentams naudojamos tos pačios pradinės koncentracijos reikšmės iš @stoichiometric-ratio-derivation[lygties], kurioje buvo išvestas stoichiometrinis medžiagų molių santykis.
+@perlin-construction vaizduoja pradinės sąlygos generavimo žingsnius. Pirmasis žingsnis yra paruošti $n times n$ gardelę. Reikėtų atkreipti dėmesį, kad ši gardelė yra daug didesnė nei individualių diskrečių taškų gardelė, kuri naudojama molinei medžiagų koncentracijai modeliuoti diskrečiuose erdvės taškuose. Ši gardelė yra naudojama triukšmo reikšmėms generuoti. Paskutinis žingsnis yra surasti pasirinktą $t$ kvantilį, pagal kurį tuomet triukšmas gali būti padalintas į du nesikertančius plotus, kur $100t$% ploto sudaro pirmoji medžiaga (aliuminio oksidas), o $100(1-t)$% antroji medžiaga (itrio oksidas). Triukšmas naudojamas tik plotui padalyti, reagentams naudojamos tos pačios pradinės koncentracijos reikšmės iš @stoichiometric-ratio-derivation[lygties], kurioje buvo išvestas stoichiometrinis medžiagų molių santykis.
 
 #figure(
   image("../assets/diagrams/perlin-cell.png", width: 300pt),
   caption: [
-    Įvairių elementų vizualizacija, kurie yra naudojami perlino triukšmo reikšmei apskaičiuoti taške $p=(x,y)$.
+    Įvairių elementų vizualizacija, kurie yra naudojami Perlino triukšmo reikšmei apskaičiuoti taške $p=(x,y)$.
   ]
 ) <perlin-cell>
 
-Vizualizacija (b) iš @perlin-construction yra sukurta kiekvienam taškui smulkesnėje gardelėje priskyrus triukšmo reikšmę. Triukšmo reikšmė konkrečiam taškui $p = (x, y)$ yra apskaičiuojama taip, kaip pavaizduota @perlin-cell. Randame keturis artimiausius kvadrato taškus gardelėje, pavyzdyje jie suindeksuoti $(0, 0), (0, 1), (1, 0), (1, 1)$. Apskaičiuosime poslinkio vektorius $bold(d)_"ij"$ -- kiekvieno iš kvadrato kampų poslinkį iki taško $p$. Žingsnyje (a), @perlin-construction pavaizduoti pseudoatsitiktiniai vektoriai yra pažymėti $bold(v)_"ij"$. Kiekviename gardelės kampe turime du vektorius $bold(v)$ ir $bold(d)$, kurių taškinė sandauga nulemia kampo reikšmę $bold(g)_"ij"$. Triukšmo reikšmė taške $p$ yra gaunama interpoliuojant tarp reikšmių $bold(g)_"ij"$ pirmiausia $x$ ašimi, o paskui -- $y$ naudojant funkciją $S_2(x)$, kitaip žinomą kaip #raw("smootherstep") funkciją.
+Vizualizacija (b) iš @perlin-construction yra sukurta kiekvienam taškui smulkesnėje gardelėje priskyrus triukšmo reikšmę. Triukšmo reikšmė konkrečiam taškui $p = (x, y)$ yra apskaičiuojama taip, kaip pavaizduota @perlin-cell. Randame keturis artimiausius kvadrato taškus gardelėje, pavyzdyje jie suindeksuoti $(0, 0), (0, 1), (1, 0), (1, 1)$. Apskaičiuosime poslinkio vektorius $bold(d)_"ij"$ -- kiekvieno iš kvadrato kampų poslinkį iki taško $p$. Žingsnyje (a), @perlin-construction pavaizduoti pseudoatsitiktiniai vektoriai yra pažymėti $bold(v)_"ij"$. Kiekviename gardelės kampe turime du vektorius $bold(v)$ ir $bold(d)$, kurių skaliarinė sandauga nulemia kampo reikšmę $bold(g)_"ij"$. Triukšmo reikšmė taške $p$ yra gaunama interpoliuojant tarp reikšmių $bold(g)_"ij"$ pirmiausia $x$ ašimi, o paskui -- $y$ naudojant funkciją $S_2(x)$, kitaip žinomą kaip #raw("smootherstep") funkciją.
 
 $
   S_2(x) = cases(
@@ -339,17 +339,17 @@ Galėtume sukonstruoti tokią pradinę sąlygą, kad skirtingų medžiagų molin
 // #figure(
 //   image("../assets/diagrams/perlin-end-time-distribution.png", width: 85%),
 //   caption: 
-//     [Reakcijos trukmės pasiskirstymai, kai naudojama perlino triukšmu grįsta pradinė sąlyga su skirtingo dydžio gardelėmis, $n$ žymi gardelės dydį. Vertikalios juodos ir brūkšniuotos linijos žymi reakcijos trukmės vidurkį. Kiekvienam dydžiui įgyvendinta 1000 bandymų.],
+//     [Reakcijos trukmės pasiskirstymai, kai naudojama Perlino triukšmu grįsta pradinė sąlyga su skirtingo dydžio gardelėmis, $n$ žymi gardelės dydį. Vertikalios juodos ir brūkšniuotos linijos žymi reakcijos trukmės vidurkį. Kiekvienam dydžiui įgyvendinta 1000 bandymų.],
 // ) <perlin-end-time-distribution>
 
 #figure(
   image("../assets/diagrams/perlin-duration-points.png"),
-  caption: [Stačiakampinė diagrama, vaizduojanti reakcijos trukmės priklausomybę nuo modeliuojamos erdvės dydžio, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Naudoti tokie patys modelio parametrai, kaip ir atsitiktinio idealių dalelių išsidėstymo atveju.]
+  caption: [Stačiakampinė diagrama, vaizduojanti reakcijos trukmės priklausomybę nuo modeliuojamos erdvės dydžio, kai modeliuojama Perlino triukšmu grįsta pradinė sąlyga. Kiekvienam dydžiui atlikta $10^3$ bandymų. Spalvoti taškai vaizduoja individualių bandymų rezultatus. Naudoti tokie patys modelio parametrai, kaip ir atsitiktinio idealių dalelių išsidėstymo atveju.]
 ) <perlin-duration-boxplot>
 
-Vienas iš pirmųjų dalykų, kurie išsiskiria @perlin-duration-boxplot, yra tarpkvantiliniai intervalai, kurie augant modeliuojamos erdvės dydžiui greitai traukiasi. Taip galėtų nutikti dėl to, kad perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. 
+Vienas iš pirmųjų dalykų, kurie išsiskiria @perlin-duration-boxplot, yra tarpkvartiliniai intervalai, kurie augant modeliuojamos erdvės dydžiui greitai traukiasi. Taip galėtų nutikti dėl to, kad Perlino triukšmu grįstoje pradinėje sąlygoje nepalankios reakcijai struktūros turi vis mažesnę galimybę formuotis. 
 
-Kaip matome @perlin-construction, triukšmo reikšmė taškuose, kurie sutampa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šį pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten, kur perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilės parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad pusė visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas 0 atžvilgiu, todėl pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
+Kaip matome @perlin-construction, triukšmo reikšmė taškuose, kurie sutampa su gardelės taškais, yra 0. Atidžiai įsižiūrėjus į šį pavyzdį galime matyti, kad juoda slenksčio linija krinta kaip tik ten, kur Perlino triukšmo reikšmės yra lygiai 0 (balti plotai). Taip yra todėl, kad naudojant kvantilio parametrą $t=0.5$ pradinę sąlygą konstruojantis algoritmas pasirinks tokią slenkstinę reikšmę, kad pusė visų reikšmių būtų didesnės už ją. Triukšmo reikšmių intervalas yra simetriškas 0 atžvilgiu, todėl pasirinkta slenkstinė reikšmė bus lygi 0, o tai reiškia, kad slenksčio linija eis per kiekvieną gardelės tašką. Tai paaiškina, kodėl nepalankios struktūros, kurias matėme @split-squares-initial-condition, negali susidaryti.
 
 @perlin-duration-boxplot taip pat matome, kad reakcijos trukmės mediana mažėja, tačiau, kaip ir kitos pradinės sąlygos atveju, artėja prie nusistovėjusios reikšmės. Nėra akivaizdu, kodėl taip yra ir to šiame tyrime nenagrinėsime, tačiau reikėtų atkreipti dėmesį, kad ši problema liečia ir idealią pradinę sąlygą, kurios atveju reakcijos trukmė mažėja labai nežymiai. 
 
@@ -358,7 +358,7 @@ Apskritai šie pastebėjimai leidžia daryti išvadą, kad eksperimentus su reak
 #figure(
   image("../assets/diagrams/perlin-duration-histograms.png"),
   caption: [
-    Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga, intervalų skaičius $k=50$. Naudoti tokie patys modelio parametrai, kaip ir atsitiktinio idealių dalelių išsidėstymo atveju.
+    Reakcijos trukmės histograma skirtingiems erdvės dydžiams $n$, kai modeliuojama Perlino triukšmu grįsta pradinė sąlyga, intervalų skaičius $k=50$. Naudoti tokie patys modelio parametrai, kaip ir atsitiktinio idealių dalelių išsidėstymo atveju.
   ]
 ) <perlin-distribution-histogram>
 
@@ -370,7 +370,7 @@ Atvejis, kai $n=12$, atrodo kiek neįprastai dėl alternuojančių stulpelių, t
 
 #figure(
   image("../assets/diagrams/perlin-reaction-frames.png"),
-  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
+  caption: [Kompiuterinio modelio rezultatas, kai modeliuojama Perlino triukšmu grįsta pradinė sąlyga. Vaizduojamas skirtingų medžiagų tankio pasiskirstymas erdvėje $rho_i = rho_i (bold(x), t)$ skirtingais laiko momentais $t$. Spalvų skalė matavimo vienetų nenurodo, nes pavyzdyje jie neaktualūs. ] 
 ) <perlin-reaction-frames>
 
 Visos įžvalgos, kurias padarėme su @ideal-reaction-frames ir @random-squares-reaction-frames, galioja ir @perlin-reaction-frames. Vienintelis požymis, kuriuo išsiskiria šis pradinės sąlygos modelis, yra sudėtingesnė ir detalesnė struktūra, kuri atsiranda dėl konstrukcijos metodo. Tai lemia ir gerokai sumažėjusią reakcijos trukmę. 

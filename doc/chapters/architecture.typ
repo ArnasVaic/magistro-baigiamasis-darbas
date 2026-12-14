@@ -16,18 +16,18 @@ Dėl šių priežasčių šiame tyrime naudojamo sprendiklio architektūrai apra
 
 #include "../assets/diagrams/architecture/high-level-arch.typ"
 
-Norint užtikrinti sprendiklio efektyvumą, pagrindinė sprendinį randanti funkcija `solve` ir pagalbinės konfigūracinės konstrukcijos yra patalpintos į vieną modulį `yag_model`, kuris yra įgyvendintas C++ programavimo kalba. Matricoms apdoroti naudojama xtensor @xtensor biblioteka, kuri leidžia konstruoti tingiai vykdomas (_angl. lazy_) išraiškas su matricomis. Norint rasti skaitinį sprendinį, reikia spręsti daugelį tridiagonalinių lygčių sistemų (@expanded-tridiagonal-eq[lygt.]) -- efektyvus šių sistemų sprendimo algoritmo įgyvendinimas yra parašytas C++ modulyje; apie programos greitaveiką kalbėsime atskirame skyriuje. Kiekvienai klasei ir funkcijai, kuri turės būti išoriškai naudojama, yra apibrėžta python sąsaja (#box[_angl. binding_]). Rezultatų analizė yra vykdoma WSL (_angl. Windows Subsystem for Linux_) arba VU HPC aplinkoje, todėl sprendiklio sąsajos yra sukompiliuojamos į vieną `.so` failą (_angl. shared object_), kurį tiesiogiai gali importuoti python užrašinės, vykdančios rezultatų analizę.
+Norint užtikrinti sprendiklio efektyvumą, pagrindinė sprendinį randanti funkcija `solve` ir pagalbinės konfigūracinės konstrukcijos yra patalpintos į vieną modulį `yag_model`, kuris yra įgyvendintas C++ programavimo kalba. Matricoms apdoroti naudojama xtensor @xtensor biblioteka, kuri leidžia konstruoti tingiai vykdomas (_angl. lazy_) išraiškas su matricomis. Norint rasti skaitinį sprendinį, reikia spręsti daugelį tridiagonalinių lygčių sistemų (@expanded-tridiagonal-eq[lygt.]) -- efektyvus šių sistemų sprendimo algoritmo įgyvendinimas yra parašytas C++ modulyje; apie programos greitaveiką kalbėsime atskirame skyriuje. Kiekvienai klasei ir funkcijai, kuri turės būti išoriškai naudojama, yra apibrėžta Python sąsaja (#box[_angl. binding_]). Rezultatų analizė yra vykdoma WSL (_angl. Windows Subsystem for Linux_) arba VU MIF HPC aplinkoje, todėl sprendiklio sąsajos yra sukompiliuojamos į vieną `.so` failą (_angl. shared object_), kurį tiesiogiai gali importuoti Python užrašinės, vykdančios rezultatų analizę.
 
 == Sprendiklio sąsaja ir pagrindiniai komponentai
 
 
 #include "../assets/diagrams/architecture/solver-architecture.typ"
 
-@solver-architecture-diagram yra pavaizduoti pagrindiniai `yag_model` modulio komponentai, kuriais naudojantis galime spręsti YAG sintezės ir panašias sistemas. Pagrindinė funkcija, kurią apibrėžia šis modulis, yra `solve` -- funkcijos įvestys yra pradinė sąlyga, modelio parametrai bei sprendėjo konfigūracija, o rezultatas yra abstrakti sąsaja `IResult`, kuri suteikia prieigą prie sprendinio kadrų gabalais (metodas `batch`). Tai yra naudinga tokiu atveju, jei sprendinio apimtis yra didelė ir visą sprendinį užkrauti į operatyvią atmintį neįmanoma. Kai sprendinys yra nedidelis, jį galima užkrauti visą metodu `all`. Taip pat iš rezultato metaduomenų galime sužinoti apie sprendinio kadrų formą, kokių medžiagų informacija buvo saugoma, kokia tinklelio diskretizacija buvo naudojama ir kokiu veiksmu buvo agreguoti sprendinio duomenys.
+@solver-architecture-diagram yra pavaizduoti pagrindiniai `yag_model` modulio komponentai, kuriais naudojantis galime spręsti YAG sintezės ir panašias sistemas. Pagrindinė funkcija, kurią apibrėžia šis modulis, yra `solve` -- funkcijos įvestys yra pradinė sąlyga, modelio parametrai bei sprendiklio konfigūracija, o rezultatas yra abstrakti sąsaja `IResult`, kuri suteikia prieigą prie sprendinio kadrų gabalais (metodas `batch`). Tai yra naudinga tokiu atveju, jei sprendinio apimtis yra didelė ir visą sprendinį užkrauti į operatyvią atmintį neįmanoma. Kai sprendinys yra nedidelis, jį galima užkrauti visą metodu `all`. Taip pat iš rezultato metaduomenų galime sužinoti apie sprendinio kadrų formą, kokių medžiagų informacija buvo saugoma, kokia tinklelio diskretizacija buvo naudojama ir kokiu veiksmu buvo agreguoti sprendinio duomenys.
 
 === Diskretizacija
 
-Modelyje naudojame tolygų tinklelį -- horizontalūs ($Delta x$) ir vertikalūs ($Delta y$) atstumai tarp diskrečių tinklelio taškų išlieka pastovūs. Diskrečių taškų skaičius $x$ ir $y$ ašimis yra modeliuojamos erdvės rezoliucija. Tiesiogiai iš šių dydžių galima apskaičiuoti fizinį tinklelio dydį. Diagramoje šis komponentas pažymėtas *`Discretization`*.
+Modelyje naudojame tolygų tinklelį -- horizontalūs ($Delta x$) ir vertikalūs ($Delta y$) atstumai tarp diskrečių tinklelio taškų išlieka pastovūs. Diskrečių taškų skaičius $x$ ir $y$ ašimis yra modeliuojamos erdvės raiška. Tiesiogiai iš šių dydžių galima apskaičiuoti fizinį tinklelio dydį. Diagramoje šis komponentas pažymėtas *`Discretization`*.
 
 === Laiko žingsnis
 
@@ -48,7 +48,7 @@ Stoichiometrinę matricą lemia modeliuojama cheminė reakcija. Dažniausiai tai
 
 === Fiksavimo konfigūracija
 
-@solver-architecture-diagram pavaizduota sprendėjo fiksavimo konfigūracija *`CaptureConfig`* kontroliuoja, kaip, kada ir kur bus saugomi sprendinio kadrai. Pavyzdžiui,
+@solver-architecture-diagram pavaizduota sprendiklio fiksavimo konfigūracija *`CaptureConfig`* kontroliuoja, kaip, kada ir kur bus saugomi sprendinio kadrai. Pavyzdžiui,
 
 - Laukelis `channels` yra bitų vėliavėlė (_angl. bitflag_), kuri leidžia pasirinkti, kurių medžiagų kadrus norėsime saugoti.
 - *`IReducer`* yra kadrų agregavimo sąsaja. Šis komponentas gali transformuoti kadro duomenis prieš juos išsaugant. @reducer-diagram yra pavaizduotos keturios realizacijos iš @solver-architecture-diagram ir ryšys tarp jų.
@@ -109,7 +109,7 @@ Stoichiometrinę matricą lemia modeliuojama cheminė reakcija. Dažniausiai tai
 
 == Sprendiklio efektyvumas
 
-Šioje architektūroje yra numatyta daug abstrakčių komponentų, supančių sprendėją, kurie kontroliuoja, kaip jis sprendžia apibūdintą sistemą. Nepaisant to, sprendėjo branduolys išlieka paprastas -- turint sprendinį diskrečiu laiko žingsniu $t$, surasti sprendinį kitame žingsnyje $t + Delta t$. Norint optimizuoti šį žingsnį buvo pasitelkta keletas gerai žinomų matematinių metodų ir programavimo gerųjų praktikų.
+Šioje architektūroje yra numatyta daug abstrakčių komponentų, supančių sprendiklį, kurie kontroliuoja, kaip jis sprendžia apibūdintą sistemą. Nepaisant to, sprendiklio branduolys išlieka paprastas -- turint sprendinį diskrečiu laiko žingsniu $t$, surasti sprendinį kitame žingsnyje $t + Delta t$. Norint optimizuoti šį žingsnį buvo pasitelkta keletas gerai žinomų matematinių metodų ir programavimo gerųjų praktikų.
 
 Kaip buvo minėta skaitinio modelio skyriuje, naudojame ADI schemą, todėl turint sprendinį $c^n in RR^(5 times W times H)$, turime rasti tarpinį sprendinį $c^*$ ir tik tuomet galime ieškoti $c^(n+1)$. Pirmame žingsnyje turime išspręsti $H$ lygčių, kurių pavidalas $bold(A) X=B$ -- randame sprendinio $c^*$ eilutes, o tada $W$ tokio pat pavidalo lygčių, tačiau čia randame $c^(n+1)$ stulpelius. Iš viso išsprendžiame $W + H$ tridiagonalinių lygčių sistemų. Šioms sistemoms spręsti yra naudojamas Tomo algoritmas.
 
