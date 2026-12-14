@@ -18,10 +18,10 @@ Atlikti šią reakciją laboratorijoje reikia daug laiko ir energijos, tačiau k
 
 - Sukurti kompiuterinio modelio sąsajas (_angl. bindings_) Python kalbai
 
-- Užtikrinti, kad įgyvendintas skaitinis YAG sintezės modelis tenkina masės tvermės dėsnį
+- Užtikrinti, kad įgyvendintas skaitinis YAG sintezės modelis tenkintų masės tvermės dėsnį
 
 - Pasiūlyti padidintų pradinių sąlygų konstrukcijas
 
-- Naudojantis VU MIF HPC infrastruktūra ir sukurta programine įranga, identifikuoti modelio parametrų rinkinius skirtingoms pradinėms sąlygoms, užtikrinantį gerą modelio rezultatų atitiktį eksperimentiniams duomenims praktiniam taikymui priimtinos paklaidos ribose.
+- Naudojantis VU MIF HPC infrastruktūra ir sukurta programine įranga, identifikuoti modelio parametrų rinkinius skirtingoms pradinėms sąlygoms, užtikrinančius gerą modelio rezultatų atitiktį eksperimentiniams duomenims praktiniam taikymui priimtinos paklaidos ribose.
 
 @literature[skyriuje] -- atlikta literatūros apžvalga susijusi su YAG sintezės modeliavimu. @mathematical-model[skyriuje] -- nagrinėjamos YAG sintezės metu vykstančios cheminės reakcijos ir sukonstruojamas matematinis modelis. @numerical-solve[skyriuje] -- suformuluojamas skaitinis algoritmas, kuriuo bus sprendžiama ankstesniame skyriuje aprašyta dalinių diferencialinių lygčių sistema. @solver-architecture[skyriuje] -- apžvelgiamas sprendiklio dizainas ir architektūra. @verification-analysis[skyriuje] -- atliekamas nesudėtingų sprendiklio rezultatų verifikavimas ir analizė. @larger-spaces[skyriuje] -- sudaromi didesnių pradinių sąlygų konstravimo metodai ir atliekama susijusių rezultatų analizė. @parameter-search[skyriuje] aptariama parametrų paieška naudojant MIF HPC ir atliekama gautų rezultatų analizė.

@@ -22,7 +22,7 @@ Fiziniai šio modelio parametrai, apibūdinantys medžiagų difuzijos ir reakcij
 
 #pagebreak()
 
-Vėlesni tyrimai remiasi tokiu pačiu matematiniu modeliu, tačiau integruoja papildomus procesus, kurie originaliame straipsnyje nebuvo svarstomi, pavyzdžiui medžiagų maišymas @vsumskas2026yttrium @vaicekauskas2025yag. Tiriama šio proceso poveikis reakcijos greičiui. Rezultatai sutampa su eksperimentiniu būdu pastebimu reakcijos pagreitėjimu.
+Vėlesni tyrimai remiasi tokiu pačiu matematiniu modeliu, tačiau integruoja papildomus procesus, kurie originaliame straipsnyje nebuvo svarstomi, pavyzdžiui medžiagų maišymą @vsumskas2026yttrium @vaicekauskas2025yag. Tiriamas šio proceso poveikis reakcijos greičiui. Rezultatai sutampa su eksperimentiniu būdu pastebimu reakcijos pagreitėjimu.
 
 Verta paminėti, kad minėti tyrimai modeliuoja supaprastintą cheminę reakciją, kurios metu YAG formuojasi tiesiogiai iš metalų oksidų. Šiame tyrime konstruosime papildytą matematinį modelį, kuris apima ir tarpinių junginių sintezę.
 
