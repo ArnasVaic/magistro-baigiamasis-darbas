@@ -11,7 +11,7 @@ $ <adi-1st-part>
 Lygtyje @adi-1st-part[], $bold(c)^*$ žymi sprendinį tarpiniu laiko momentu tarp $n$ ir $n+1$. Verta atkreipti dėmesį, kad difuzijos komponentė yra išreikštinė $y$ ašimi, tačiau neišreikštinė $x$ ašimi -- tai yra ADI metodo specifika, dėl kurios šis metodas gali būti toks greitas ir tikslus. $delta_x^2$ ir $delta_y^2$ žymi diskrečius difuzijos operatorius, kurie veikia diskrečiajame tinklelyje:
 
 $
-  delta_x^2[c_(i j)] = c_(i-1,j)-2c_(i j)+c_(i+1,j), quad delta_y^2[c_(i j)] = c_(i,j-1)-2c_(i j)+c_(i,j+1),
+  delta_x^2[c_(i j)] = c_(i,j-1)-2c_(i j)+c_(i,j+1), quad delta_y^2[c_(i j)] = c_(i-1,j)-2c_(i j)+c_(i+1,j),
 $
 
 Gavę tarpinį sprendinį $bold(c)^*$, galime ieškoti $bold(c)^(n+1)$, kuris šiuo atveju gaunamas išsprendus lygtį:
@@ -68,9 +68,9 @@ $
   ) crow(m,*,i) =  #<equate:revoke>\
   muym crow(m,n,max(i-1,1))+(1-2muym) crow(m,n,i)+muym crow(m,n,min(i+1,H)) #<equate:revoke>\
   +(Delta t)/2 crow(1, n, i) dot.o(
-    bold(S)_(m,0) k_1 crow(2, n, i) +
-    bold(S)_(m,1) k_2 crow(3, n, i) +
-    bold(S)_(m,2) k_3 crow(4, n, i) 
+    bold(S)_(m,1) k_1 crow(2, n, i) +
+    bold(S)_(m,2) k_2 crow(3, n, i) +
+    bold(S)_(m,3) k_3 crow(4, n, i) 
   ) \
 
   mat(
@@ -83,9 +83,9 @@ $
   ) ccol(m,n+1,j) =  #<equate:revoke>\
   muxm ccol(m,*,max(j-1, 1))+(1-2muxm) ccol(m,*,j)+muxm ccol(m,*,min(j+1,W)) #<equate:revoke>\
   +(Delta t)/2 ccol(1, *, j) dot.o (
-    bold(S)_(m,0) k_1 ccol(2, *, j) +
-    bold(S)_(m,1) k_2 ccol(3, *, j) +
-    bold(S)_(m,2) k_3 ccol(4, *, j) 
+    bold(S)_(m,1) k_1 ccol(2, *, j) +
+    bold(S)_(m,2) k_2 ccol(3, *, j) +
+    bold(S)_(m,3) k_3 ccol(4, *, j) 
   )
 $ <expanded-tridiagonal-eq>
 

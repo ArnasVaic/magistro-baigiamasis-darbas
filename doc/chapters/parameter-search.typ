@@ -78,7 +78,7 @@ $ <cost-function>
 
 Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkciją, kuri nusako, kaip tiksliai duotas parametrų rinkinys atitinka realius duomenis. Kitas žingsnis būtų atlikti daugybę bandymų su kiekviena konstrukcija ir rasti pakankamai gerą parametrų rinkinį, tačiau susiduriame su problema -- ideali pradinė sąlyga yra deterministinė, todėl jai toks algoritmas tiktų, tačiau kiti du apibrėžti konstrukcijos būdai šios savybės neturi. Tai reiškia, kad, atlikdami bandymus, kiekvieną kartą naudotųme skirtingą parametrų rinkinį ir skirtingą pradinę sąlygą -- tai apsunkintų parametrų paiešką, nes tas pats parametrų rinkinys beveik visada grąžintų skirtingą reakcijos trukmę. Kad tai kompensuotume, su šiomis pradinėmis sąlygomis reikėtų atlikti daug daugiau bandymų.
 
-Šią problemą spręsime paprastu būdu: @random-squares-duration-histograms bei @perlin-distribution-histogram atlikome daug eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės medianas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasirinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąjį ir trečiąjį kvartilius. Visiems šiems egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples.
+Šią problemą spręsime paprastu būdu: @random-squares-duration-histograms bei @perlin-distribution-histogram atlikome daug eksperimentų, kurių metu radome pradinių sąlygų reakcijos trukmės medianas. Kiekvienai pradinei sąlygai pasirinksime 3 konkrečius egzempliorius. Pirmą egzempliorių pasirinksime tokį, kurio reakcijos trukmė yra arčiausiai medianos. Antras ir trečias egzemplioriai bus atitinkamai pasirenkami vietoje medianos taikantis į pirmąjį ir trečiąjį kvartilius. Visiems šiems egzemplioriams parametrų paiešką vykdysime atskirai. Pasirinktus egzempliorius matome @end-time-quartile-examples
 
 // #todo[
 //   Key details for the text about @end-time-quartile-examples:
@@ -115,7 +115,7 @@ Turime tris skirtingus pradinės sąlygos konstrukcijos metodus ir kainos funkci
 //   - Cost: about 45 s per solve, about 40 min per case.
 // ]
 
-Prieš atlikdami parametrų paiešką naudodami HPC, pasiruošiame 7 pradines sąlygas -- vieną idealios pradinės sąlygos egzempliorių (užtenka vieno, nes jis visada toks pat) ir du rinkinius nedeterministinėms pradinėms sąlygoms. @hpc-setup "Atsitiktinė" žymi pradinę sąlygą, kurioje atsitiktinai išdėstytos idealios dalelės, o "Perlino" žymi Perlino triukšmu grįstą pradinę sąlygą. Abu šiuos rinkinius sudaro pradinių sąlygų egzemplioriai, kurie yra arčiausiai pirmojo ar trečiojo kvartilio arba medianos pagal reakcijos trukmę, kaip pavaizduota @end-time-quartile-examples.
+Prieš atlikdami parametrų paiešką naudodami HPC, pasiruošiame 7 pradines sąlygas -- vieną idealios pradinės sąlygos egzempliorių (užtenka vieno, nes jis visada toks pat) ir du rinkinius nedeterministinėms pradinėms sąlygoms. @hpc-setup "Atsitiktinė" žymi pradinę sąlygą, kurioje atsitiktinai išdėstytos idealios dalelės, o "Perlino" žymi Perlino triukšmu grįstą pradinę sąlygą. Abu šiuos rinkinius sudaro pradinių sąlygų egzemplioriai, kurie yra arčiausiai pirmojo ar trečiojo kvartilio arba medianos pagal reakcijos trukmę, kaip pavaizduota @end-time-quartile-examples
 
 Kiekvienam pradinės sąlygos egzemplioriui yra skiriamas vienas SLURM darbas (angl. _SLURM job_). Tai yra superkompiuterio abstrakcija, skirta nepriklausomiems skaičiavimams paleisti. Šiuo atveju visų 7 pradinių sąlygų egzempliorių bandymai vyksta nepriklausomai.
 
@@ -144,7 +144,7 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
   caption: [Atliktų bandymų statistika su skirtingomis pradinėmis sąlygomis ir jų egzemplioriais.],
 ) <hpc-compute-cost>
 
-@hpc-compute-cost vaizduoja atliktų bandymų statistiką -- skaičiavimas užtruko apie 3.5 val. tikro laiko, per kurį 32 loginiai procesoriai vykdė 1500 bandymų kiekvienai iš 7 pradinių sąlygų. Iš viso sunaudota apie 710 val. CPU laiko. Vidutinė vieno bandymo trukmė siekia apie 4 min.
+@hpc-compute-cost vaizduoja atliktų bandymų statistiką -- skaičiavimas užtruko daugiau nei 3 valandas tikro laiko, per kurį 32 loginiai procesoriai vykdė 1500 bandymų kiekvienai iš 7 pradinių sąlygų. Iš viso sunaudota apie 710 val. CPU laiko. Vidutinė vieno bandymo trukmė siekia apie 4 min.
 
 // #todo[
 //   Key details for the text about @search-history:
@@ -163,7 +163,7 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
     Pradinių sąlygų ir jų egzempliorių paieškos procesas -- kainos funkcijos reikšmės priklausomybė nuo atliktų bandymų skaičiaus. Ryškios linijos vaizduoja geriausią kainos funkcijos reikšmę iki to momento.],
 ) <search-history>
 
-@search-history galime pastebėti kelius įdomius momentus -- visos septynios pradinės sąlygos pasižymi tuo, kad paieškos procesas po maždaug pirmo šimto eksperimentų pasiekė plokštumą, kurioje kainos funkcijos reikšmė vis dar buvo gana didelė, tačiau praėjus keliems šimtams bandymų pavyko rasti tokius parametrų rinkinius, su kuriais skirtumai nuo tikrųjų reikšmių skiriasi daugiausiai apie 2~%, kaip pavaizduota @mass-parts. Taip pat galime pastebėti, kad abiejų nedeterministinių pradinių sąlygų atveju, vykdant paiešką su medianos egzemploriumi, įveikti šią plokštumą prireikė daugiau eksperimentų negu $Q_1$ arba $Q_3$ atveju.
+@search-history galime pastebėti kelius įdomius momentus -- visos septynios pradinės sąlygos pasižymi tuo, kad paieškos procesas po maždaug pirmo šimto eksperimentų pasiekė plokštumą, kurioje kainos funkcijos reikšmė vis dar buvo gana didelė, tačiau praėjus keliems šimtams bandymų pavyko rasti tokius parametrų rinkinius, su kuriais skirtumai nuo tikrųjų reikšmių skiriasi daugiausiai apie 2~%, kaip pavaizduota @mass-parts Taip pat galime pastebėti, kad abiejų nedeterministinių pradinių sąlygų atveju, vykdant paiešką su medianos egzemploriumi, įveikti šią plokštumą prireikė daugiau eksperimentų negu $Q_1$ arba $Q_3$ atveju.
 
 // #todo[
 //   Key details for the text about @mass-parts:
@@ -216,18 +216,18 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
       table.cell(colspan: 3)[*Perlino*],
       [$Q_1$], [Mediana], [$Q_3$], [$Q_1$], [Mediana], [$Q_3$],
     ),
-    [$D_1$], [$1.62 dot 10^(-18)$], [$6.12 dot 10^(-18)$], [$6.01 dot 10^(-19)$], [$1.71 dot 10^(-19)$], [$1.15 dot 10^(-18)$], [$7.75 dot 10^(-19)$], [$1.98 dot 10^(-20)$],
-    [$D_2$], [$3.27 dot 10^(-19)$], [$2.91 dot 10^(-20)$], [$1.05 dot 10^(-17)$], [$1.41 dot 10^(-17)$], [$4.41 dot 10^(-19)$], [$1.58 dot 10^(-18)$], [$3.70 dot 10^(-18)$],
-    [$D_3$], [$1.28 dot 10^(-14)$], [$6.32 dot 10^(-15)$], [$4.93 dot 10^(-13)$], [$4.00 dot 10^(-13)$], [$2.85 dot 10^(-14)$], [$5.02 dot 10^(-13)$], [$5.36 dot 10^(-13)$],
-    [$D_4$], [$1.12 dot 10^(-17)$], [$1.34 dot 10^(-18)$], [$1.01 dot 10^(-17)$], [$2.38 dot 10^(-17)$], [$2.63 dot 10^(-16)$], [$3.62 dot 10^(-17)$], [$5.38 dot 10^(-17)$],
-    [$D_5$], [$5.58 dot 10^(-15)$], [$1.40 dot 10^(-13)$], [$3.40 dot 10^(-15)$], [$5.81 dot 10^(-15)$], [$2.38 dot 10^(-14)$], [$1.16 dot 10^(-14)$], [$1.30 dot 10^(-14)$],
+    [$D_1$], [$1.62 dot 10^(-6)$], [$6.12 dot 10^(-6)$], [$6.01 dot 10^(-7)$], [$1.71 dot 10^(-7)$], [$1.15 dot 10^(-6)$], [$7.75 dot 10^(-7)$], [$1.98 dot 10^(-8)$],
+    [$D_2$], [$3.27 dot 10^(-7)$], [$2.91 dot 10^(-8)$], [$1.05 dot 10^(-5)$], [$1.41 dot 10^(-5)$], [$4.41 dot 10^(-7)$], [$1.58 dot 10^(-6)$], [$3.70 dot 10^(-6)$],
+    [$D_3$], [$1.28 dot 10^(-2)$], [$6.32 dot 10^(-3)$], [$4.93 dot 10^(-1)$], [$4.00 dot 10^(-1)$], [$2.85 dot 10^(-2)$], [$5.02 dot 10^(-1)$], [$5.36 dot 10^(-1)$],
+    [$D_4$], [$1.12 dot 10^(-5)$], [$1.34 dot 10^(-6)$], [$1.01 dot 10^(-5)$], [$2.38 dot 10^(-5)$], [$2.63 dot 10^(-4)$], [$3.62 dot 10^(-5)$], [$5.38 dot 10^(-5)$],
+    [$D_5$], [$5.58 dot 10^(-3)$], [$1.40 dot 10^(-1)$], [$3.40 dot 10^(-3)$], [$5.81 dot 10^(-3)$], [$2.38 dot 10^(-2)$], [$1.16 dot 10^(-2)$], [$1.30 dot 10^(-2)$],
     table.hline(),
-    [$k_1$], [$6.32 dot 10^(-9)$], [$9.39 dot 10^(-9)$], [$1.91 dot 10^(-8)$], [$1.05 dot 10^(-8)$], [$6.87 dot 10^(-8)$], [$1.46 dot 10^(-8)$], [$1.87 dot 10^(-8)$],
-    [$k_2$], [$6.10 dot 10^(-9)$], [$6.18 dot 10^(-9)$], [$5.99 dot 10^(-9)$], [$5.75 dot 10^(-9)$], [$6.00 dot 10^(-9)$], [$6.25 dot 10^(-9)$], [$5.81 dot 10^(-9)$],
-    [$k_3$], [$7.44 dot 10^(-10)$], [$6.16 dot 10^(-10)$], [$4.25 dot 10^(-10)$], [$5.60 dot 10^(-10)$], [$7.86 dot 10^(-10)$], [$7.20 dot 10^(-10)$], [$7.64 dot 10^(-10)$],
+    [$k_1$], [$6.32 dot 10^(9)$], [$9.39 dot 10^(9)$], [$1.91 dot 10^(10)$], [$1.05 dot 10^(10)$], [$6.87 dot 10^(10)$], [$1.46 dot 10^(10)$], [$1.87 dot 10^(10)$],
+    [$k_2$], [$6.10 dot 10^(9)$], [$6.18 dot 10^(9)$], [$5.99 dot 10^(9)$], [$5.75 dot 10^(9)$], [$6.00 dot 10^(9)$], [$6.25 dot 10^(9)$], [$5.81 dot 10^(9)$],
+    [$k_3$], [$7.44 dot 10^(8)$], [$6.16 dot 10^(8)$], [$4.25 dot 10^(8)$], [$5.60 dot 10^(8)$], [$7.86 dot 10^(8)$], [$7.20 dot 10^(8)$], [$7.64 dot 10^(8)$],
     table.hline(),
     [$cal(L)$], [1.82], [1.39], [2.44], [1.22], [1.81], [1.28], [1.23],
   )
   },
-  caption: [Apytikslės rastų parametrų rinkinių reikšmės skirtingoms pradinėms sąlygoms, jų egzemplioriams ir kainos funkcijos reikšmės kiekvienam rinkiniui. Konstantų matavimo vienetai: $[D_i] = "m"^2 \/ "s"$, $[k_i] = "m"^3 \/ ("mol s")$.],
+  caption: [Apytikslės rastų parametrų rinkinių reikšmės skirtingoms pradinėms sąlygoms, jų egzemplioriams ir kainos funkcijos reikšmės kiekvienam rinkiniui. Konstantų matavimo vienetai: $[D_i] = mu"m"^2 \/ "s"$, $[k_i] = mu"m"^3 \/ ("mol" dot "s")$.],
 ) <best-params-table>

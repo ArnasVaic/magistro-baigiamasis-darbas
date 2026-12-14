@@ -73,7 +73,7 @@ kur $bold(S)$ -- stoichiometrinė matrica, $bold(D) = (D_1, D_2, D_3, D_4, D_5)$
 
 == Pradinė ir kraštinė sąlygos
 
-Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios erdvėje ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu"m"^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu"m"^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition.
+Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasComputationalModellingYAG2009 @ivanauskasModellingSolidState2005a, darysime prielaidą, kad reagentų dalelės yra vienodai pasiskirsčiusios erdvėje ir yra apytiksliai kvadrato formos. Dėl šios priežasties tyrimų autoriai teigia, kad užtenka modeliuoti erdvės sritį, kurios tūris yra 1 $mu"m"^3$. Reikia pastebėti, kad tyrimų autoriai, modeliuodami reakciją, daro prielaidą, kad abiejų medžiagų dalelės yra vienodo tūrio -- $1 mu"m"^3$. Tokias prielaidas darysime ir mes, kaip parodyta @initial-condition, tačiau modeliuosime dvimatį reakcijos erdvės skerspjūvį.
 
 #let mixture-pefect() = {
   // draw.set-style(
@@ -159,7 +159,7 @@ Kaip ir susijusiuose tyrimuose @mackeviciusCloserLookComputer2012 @ivanauskasCom
   caption: [Kairėje -- oksidų mišinio iliustracija, dalelės pasiskirsčiusios vienodai ir tolygiai. Centre -- idealizuotas mišinio modelis, dalelės yra kvadrato formos ir vienodo dydžio. Dešinėje -- idealizuoto modelio dalis $Omega$ iš vidurinės iliustracijos, kurią modeliuojame. Šviesesnis plotas žymi aliuminio oksido daleles, o tamsesnis -- itrio oksido daleles. Pradinių reagentų molinę koncentraciją pradiniu laiko momentu atitinkamai žymėsime $c^0_1$ (#al-ox) ir $c^0_2$ (#it-ox).],
 ) <initial-condition>
 
-Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą, matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės vizualizacija pateikta @boundary-condition.
+Sukonstruotam matematiniam modeliui taikysime Neumano kraštinę sąlygą, matomą @math-boundary-cond[lygt.], kuri apibrėžia medžiagų nepratekėjimą srities paviršiaus normalių kryptimi. Šios kraštinės vizualizacija pateikta @boundary-condition
 
 $
   nabla c_i (bold(x), t) dot harpoon(n) = 0, quad (bold(x), t) in partial Omega times [0, T]

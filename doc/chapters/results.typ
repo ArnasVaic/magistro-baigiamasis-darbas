@@ -39,7 +39,7 @@ $
   bold(S) = mat(-5, 0, 0; -3, 0, 0; 0, 0, 0; 0, 0, 0; 2, 0, 0)
 $ <simplified-stoichiometry-matrix>
 
-Tai gali būti naudinga norint patikrinti, ar konstruojamo modelio rezultatai atitinka kitų modelių rezultatus. Kadangi 3--4 eilutės turi tik nulines reikšmes, 3--4 medžiagos supaprastintame modelyje neatlieka jokios funkcijos -- produkto formavimąsi lemia tik pirmos dvi medžiagos. Esant tokioms aplinkybėms, masės pasiskirstymo evoliuciją apibūdinti nėra sudėtinga -- reakcijai prasidedant skirtingų medžiagų plotai nepersidengia, tačiau veikiant difuzijai medžiagos pasiekia viena kitą ir reaguoja. Reakcija vyksta intensyviausiai ten, kur atstumas tarp skirtingų medžiagų yra mažiausias, t. y. ties riba, skiriančia dvi medžiagas. Apibūdinta reakcijos eiga atsiskleidžia pavyzdžiuose iš @vaicekauskas2025yag. Šiuo atveju patikrinsime, ar galime atkartoti apibūdintą supaprastintą reakciją naudojant stoichiometrinę matricą iš @simplified-stoichiometry-matrix[lygt.].
+Tai gali būti naudinga norint patikrinti, ar konstruojamo modelio rezultatai atitinka kitų modelių rezultatus. Kadangi 3--4 eilutės turi tik nulines reikšmes, 3--4 medžiagos supaprastintame modelyje neatlieka jokios funkcijos -- produkto formavimąsi lemia tik pirmos dvi medžiagos. Esant tokioms aplinkybėms, masės pasiskirstymo evoliuciją apibūdinti nėra sudėtinga -- reakcijai prasidedant skirtingų medžiagų plotai nepersidengia, tačiau veikiant difuzijai medžiagos pasiekia viena kitą ir reaguoja. Reakcija vyksta intensyviausiai ten, kur atstumas tarp skirtingų medžiagų yra mažiausias, t. y. ties riba, skiriančia dvi medžiagas. Apibūdinta reakcijos eiga atsiskleidžia pavyzdžiuose iš @vaicekauskas2025yag. Šiuo atveju patikrinsime, ar galime atkartoti apibūdintą supaprastintą reakciją naudojant stoichiometrinę matricą iš @simplified-stoichiometry-matrix[lygt.]
 
 #figure(
   image("../assets/diagrams/simplified_reaction_dynamics_example.png", width: 75%),
@@ -54,12 +54,12 @@ Rezultatai, matomi @simplified-frame-example, sutampa su prieš tai pateiktu rea
 
 #figure(
   image("../assets/diagrams/frame_example_transposed.png"),
-  caption: [Modelio rezultatai, kai naudojama papildyto modelio stoichiometrinė matrica $bold(S)$ iš @compact-model-and-related-notation[lygt.]. Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio raiška $W = H = 100$, o $Delta x = Delta y = 1/99$.],
+  caption: [Modelio rezultatai, kai naudojama papildyto modelio stoichiometrinė matrica $bold(S)$ iš @compact-model-and-related-notation[lygt.] Reakcijoje dalyvaujančių medžiagų tankio pasiskirstymas erdvėje įvairiais laiko momentais. Modelio parametrai $k_i = 1.0$, $D_i = 10^(-2)$, diskretaus tinklelio raiška $W = H = 100$, o $Delta x = Delta y = 1/99$.],
 ) <frame-example>
 
 @frame-example matome modelio rezultatus, kai naudojama papildyto modelio stoichiometrinė matrica. Šiuo atveju modelio rezultatas yra penkių medžiagų tankio pasiskirstymo istorija laike. Modelio parametrai šiam (kaip ir ankstesniam) pavyzdžiui yra parinkti atsitiktiniu būdu norint pademonstruoti reakcijoje slypinčią dinamiką. Kadangi parametrų fiziniai matai pavyzdyje neturi prasmės, tankio reikšmių amplitudę žyminčios spalvų juostos (angl. _colorbars_) matavimo vienetų neturi.
 
-Šį modelio rezultatą galime lyginti su prieš tai pateiktu pavyzdžiu @const-mass, kuriame matome tik masės dalies kitimą laikui bėgant. Pirmuoju pavaizduotu laiko momentu (pirma eilutė) YAP, YAM ir YAG medžiagų beveik nėra arba jos tik pradeda formuotis. Laikui bėgant šios medžiagos difunduoja ir reaguoja tik tarpusavyje, formuodamos tarpinius (YAM, YAP) ir galutinį (YAG) produktus.
+Šį modelio rezultatą galime lyginti su prieš tai pateiktu pavyzdžiu @const-mass, kuriame matome tik masės dalies kitimą laikui bėgant. Pirmuoju pavaizduotu laiko momentu (pirma eilutė) YAP, YAM ir YAG medžiagų beveik nėra arba jos tik pradeda formuotis. Laikui bėgant tarpiniai junginiai YAM ir YAP difunduoja ir reaguoja su #al-ox, kol galiausiai susiformuoja galutinis produktas YAG.
 
 Galime pastebėti, kad šį kartą sprendinys turi mažiau simetrijų negu prieš tai pademonstruoto supaprastinto modelio sprendinys (@simplified-frame-example), nors ir naudojama identiška pradinė sąlyga. Laikant tašką (0, 0) srities centru, šiuo atveju tarpiniai ir galutinis produktai yra simetriški $y=x$ ir $y=-x$ tiesių atžvilgiu. Dviejų papildomų medžiagų modeliavimas modelio sprendiniui suteikia daug sudėtingesnį elgesį. 
 

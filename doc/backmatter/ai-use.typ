@@ -1,3 +1,3 @@
 #heading(numbering: none, "Dirbtinio intelekto naudojimo deklaracija")
 
-Ruošiant darbą buvo naudojamas dirbtinio intelekto įrankis ChatGPT. Įrankis buvo naudojamas gramatinėms klaidoms ir stiliui taisyti, informacijai, įrankiams ir technologijoms ieškoti. Taip pat buvo naudotas Google Scholar Labs -- dirbtiniu intelektu grįstas paieškos variklis, skirtas akademinei literatūrai rasti.
+Ruošiant darbą buvo naudojami dirbtinio intelekto įrankiai ChatGPT ir Claude. Įrankiai buvo naudojami gramatinėms klaidoms ir stiliui taisyti, informacijai, įrankiams ir technologijoms ieškoti bei vizualizacijoms gerinti. Taip pat buvo naudotas Google Scholar Labs -- dirbtiniu intelektu grįstas paieškos variklis, skirtas akademinei literatūrai rasti.
