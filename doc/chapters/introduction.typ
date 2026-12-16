@@ -12,16 +12,20 @@ Atlikti šią reakciją laboratorijoje reikia daug laiko ir energijos, tačiau k
 
 Šiam tikslui pasiekti buvo iškelti šie uždaviniai:
 
-- Sukonstruoti matematinį ir skaitinį modelius remiantis visomis YAG sintezės cheminėmis reakcijomis
+- Sukonstruoti matematinį YAG sintezės modelį remiantis pilnomis YAG sintezės cheminėmis reakcijomis
 
-- Įgyvendinti skaitinį YAG sintezės modelį naudojant C++ kalbą (kompiuterinis modelis)
+- Remiantis matematiniu modeliu, sudaryti skaitinį modelį
+
+- Sudaryti modulinę kompiuterinio modelio architektūrą, kuri leistų efektyviai spręsti modeliavimo uždavinį įvairiose situacijose
+
+- Įgyvendinti sudarytą kompiuterinį modelį naudojant C++ kalbą
 
 - Sukurti kompiuterinio modelio sąsajas (angl. _bindings_) Python kalbai
 
-- Užtikrinti, kad įgyvendintas skaitinis YAG sintezės modelis tenkintų masės tvermės dėsnį
+- Verifikuoti skaitinio modelio rezultatus
 
-- Pasiūlyti padidintų pradinių sąlygų konstrukcijas
+- Pasiūlyti padidintų pradinių sąlygų konstrukcijas ir ištirti jų savybes
 
-- Naudojantis VU MIF HPC infrastruktūra ir sukurta programine įranga, identifikuoti modelio parametrų rinkinius skirtingoms pradinėms sąlygoms, užtikrinančius gerą modelio rezultatų atitiktį eksperimentiniams duomenims praktiniam taikymui priimtinos paklaidos ribose
+- Naudojantis VU MIF HPC infrastruktūra ir sukurta programine įranga, identifikuoti modelio parametrų rinkinius skirtingoms pradinėms sąlygoms, užtikrinančius gerą modelio rezultatų atitiktį eksperimentiniams duomenims
 
-@literature[skyriuje] -- atlikta literatūros apžvalga, susijusi su YAG sintezės modeliavimu. @mathematical-model[skyriuje] -- nagrinėjamos YAG sintezės metu vykstančios cheminės reakcijos ir sukonstruojamas matematinis modelis. @numerical-solve[skyriuje] -- suformuluojamas skaitinis algoritmas, kuriuo bus sprendžiama ankstesniame skyriuje aprašyta dalinių diferencialinių lygčių sistema. @solver-architecture[skyriuje] -- apžvelgiamas sprendiklio dizainas ir architektūra. @verification-analysis[skyriuje] -- atliekamas nesudėtingų sprendiklio rezultatų verifikavimas ir analizė. @larger-spaces[skyriuje] -- sudaromi didesnių pradinių sąlygų konstravimo metodai ir atliekama susijusių rezultatų analizė. @parameter-search[skyriuje] aptariama parametrų paieška naudojant VU MIF HPC ir atliekama gautų rezultatų analizė.
+@literature[skyriuje] -- atlikta literatūros apžvalga, susijusi su YAG sintezės modeliavimu. @mathematical-model[skyriuje] -- nagrinėjamos YAG sintezės metu vykstančios cheminės reakcijos ir sukonstruojamas matematinis modelis. @numerical-solve[skyriuje] -- suformuluojamas skaitinis algoritmas, kuriuo bus sprendžiama ankstesniame skyriuje aprašyta dalinių diferencialinių lygčių sistema. @solver-architecture[skyriuje] -- apžvelgiamas sprendiklio dizainas ir architektūra. @verification-analysis[skyriuje] -- atliekamas nesudėtingų sprendiklio rezultatų verifikavimas ir analizė. @larger-spaces[skyriuje] -- sudaromi didesnių pradinių sąlygų konstravimo metodai ir atliekama susijusių rezultatų analizė. @parameter-search[skyriuje] -- aptariama parametrų paieška naudojant VU MIF HPC ir atliekama gautų rezultatų analizė.
