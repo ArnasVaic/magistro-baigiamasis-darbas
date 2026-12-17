@@ -1,6 +1,6 @@
 #heading(numbering: none, "Išvados ir rezultatai")
 
-== Rezultatai
+#heading(numbering: none, "Rezultatai", level: 2)
 
 Šiame darbe buvo įgyvendinti šie uždaviniai:
 
@@ -17,17 +17,24 @@
 
 - Sudarytos padidintų pradinių sąlygų konstrukcijos ir ištirtos jų savybės
 
-- Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis (skiriasi mažiau nei per 3 procentinius punktus)
+- Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis (skiriasi mažiau nei 3 procentiniais punktais)
 
-== Išvados
+#heading(numbering: none, "Išvados", level: 2)
 
-- Atliekant Monte Karlo tipo bandymus su padidintomis pradinėmis sąlygomis naudoti Perlino triukšmu grįsta konstrukcija yra pravarčiau negu atsitiktinai išdėstytų idealių dalelių dėl keletos priežasčių, pagrindinės, kurių yra: didėjant modeliuojamų dalelių skaičiui mažėja reakcijos trukmė, kuri mažina ir sprendimo trukmę, tai padeda subalansuoti eksperimento trukmę, nes bendru atveju sprendimo trukmė didinat modeliuojamų  dalelių skaičių greitai auga. Kita svari priežastis yra ypač maža reakcijos trukmės dispersija, kas leidžia atlikti mažesnį kiekį eksperimentų norint gauti statistiškai reikšmingus rezultatus.
+- Perlino triukšmu grįstos pradinės sąlygos modeliavimas atskleidė keletą naudingų savybių -- ši pradinė sąlyga yra paranki modeliuojant didesnes erdves, kai viena iš dažniausiai kylančių praktinių problemų yra sprendimo greitis.
 
-- Rezultatai rodo, kad nepriklausomai nuo nagrinėtos pradinės sąlygos rasti reakcijos greičio koeficientai turi panašias reikšmes, kurios ir tarp skirtingų to pačio tipo pradinės sąlygos egzempliorių beveik visais atvejais skiriasi nežymiai, tai rodo, kad eksperimentiniai duomenys, nors ir mažos apimties, suteikia pakankamai informacijos, kad nustatyti reakcijos greitį. To paties negalima pasakyti apie difuzijos koeficientus, eksperimentai rodo, kad skirtumai tarp nustatytų tos pačios medžiagos difuzijos greičio konstantų gali siekti kelias eiles, todėl tikslesniam šių konstantų nustatymui reikia kitokio pobudžio duomenų.
+- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės mediana, artėdama prie ribinės reikšmės, nežymiai sumažėja. Tai padeda valdyti eksperimento trukmę, priešingai nei pradinės sąlygos, kurių reakcijos trukmės mediana auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas).
 
-- Atsitiktinai išdėstytų idealių dalelių konstrukcija yra sukonstruota tokiu būdu, kad būtų nedeterministiška, tačiau dėl to, kad dalelės yra modeliuojamos kaip idealūs kvadratai, mažas dalelių skaičiaus pasirinkimas lemia nedidelį struktūriškai skirtingų pradinių sąlygų skaičių, dėl kurio
+- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės deviacija greitai nyksta, todėl statistiškai patikimiems rezultatams pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi.
 
-- Sukurtas modelis ir rasti parametrų rinkiniai atkartoja bendrą reakcijos eigą ir medžiagų masės dalių pasiskirstymą, pastebimą eksperimento metu, tačiau skirtumai išlieka pastebimi: modelio apskaičiuotos medžiagų masės dalys gali skirtis iki 3~% (absoliuti paklaida procento punktais) nuo tikrųjų reikšmių.
+- Atsitiktinai išdėstytų idealių dalelių konstrukcija yra pagal apibrėžimą nedeterministiška, tačiau dėl to, kad dalelės yra modeliuojamos kaip idealūs kvadratai, mažas modeliuojamos erdvės pasirinkimas lemia nedidelį struktūriškai skirtingų pradinių sąlygų skaičių, dėl kurio reakcijos trukmės pasiskirstymas įgauna kelias viršūnes, ši problema dingsta didinant modeliuojamos erdvės dydį.
 
-- Sukurtas modelis buvo pritaikytas tik galutinėms medžiagų masės dalims prognozuoti, nes eksperimentinių duomenų apie medžiagų masės dalių kitimą reakcijos eigoje nėra.
+- Atsitiktinai išsidėsčiusių idealių dalelių konstrukcija sudaro sąlygas ypač nepalankioms sąlygoms susiformuoti dėl kurių reakcijos trukmė gali būti stipriai padidėjusi. Šie atvejai yra pakankamai reti, todėl atliekant didelį kiekį eksperimentų reakcijos trukmės vidurkis netampa iškreiptas.
 
+- Nepriklausomai nuo pradinės sąlygos, rasti reakcijos greičio koeficientai turi panašias reikšmes, kurios ir tarp skirtingų to paties tipo pradinės sąlygos egzempliorių beveik visais atvejais skiriasi nežymiai. Tai rodo, kad eksperimentiniai duomenys, nors ir mažos apimties, suteikia pakankamai informacijos reakcijos greičiui nustatyti su dideliu tikslumu.
+
+- To negalima pasakyti apie difuzijos koeficientus: nustatytos tos pačios medžiagos difuzijos konstantos gali skirtis keliomis eilėmis, todėl tikslesniam jų nustatymui reikia kitokio pobūdžio duomenų.
+
+- Sukurtas modelis ir rasti parametrų rinkiniai atkartoja bendrą reakcijos eigą ir eksperimento metu pastebimą medžiagų masės dalių pasiskirstymą, tačiau skirtumai išlieka pastebimi: modelio apskaičiuotos medžiagų masės dalys nuo tikrųjų reikšmių gali skirtis iki 3 procentinių punktų (absoliuti paklaida).
+
+- Sukurtas modelis buvo pritaikytas tik galutinėms medžiagų masės dalims prognozuoti, nes eksperimentinių duomenų apie jų kitimą reakcijos eigoje nėra.
