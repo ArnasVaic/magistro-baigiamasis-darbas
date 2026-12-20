@@ -1,5 +1,3 @@
-#import "../config/todo.typ": todo
-
 #heading(numbering: none, "Išvados ir rezultatai")
 
 #heading(numbering: none, "Rezultatai", level: 2)
@@ -32,7 +30,7 @@
 
 - Nepriklausomai nuo pradinės sąlygos, rasti parametrų rinkiniai atkartoja eksperimentinius rezultatus panašiu tikslumu ($cal(L)$ reikšmės svyruoja nuo $1.22$ iki $2.44$). Tai rodo, kad pradinės sąlygos konstrukcija neturi didelio poveikio rezultatams, todėl gali būti pasirinkta remiantis kitais kriterijais.
 
-- Didinant modeliuojamos erdvės dydį reakcijos trukmės mediana nusistovi, tai rodo, kad galima modeliuoti mažas fizines erdves norint gauti gero tikslumo rezultatus susijusius su reakcijos trukme. Bandymų skaičius, kurį reikėtų atliktų su kiekviena iš nagrinėtų pradinių sąlygų išlieka skirtingas.
+- Didinant modeliuojamos erdvės dydį reakcijos trukmės mediana nusistovi, tai rodo, kad galima modeliuoti mažas fizines erdves norint gauti gero tikslumo rezultatus susijusius su reakcijos trukme. Bandymų skaičius, kurį reikėtų atlikti su kiekviena iš nagrinėtų pradinių sąlygų išlieka skirtingas.
 
 // - Perlino triukšmu grįstos pradinės sąlygos modeliavimas atskleidė keletą naudingų savybių -- ši pradinė sąlyga yra paranki modeliuojant didesnes erdves, kai viena iš dažniausiai kylančių praktinių problemų yra sprendimo greitis.
 
@@ -40,6 +38,6 @@
 
 // Modeliuojant pradines sąlygas, kurių reakcijos trukmės mediana auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas) sprendimo trukmė ilgėja.
 
-- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės tarpkvartilinis intervalas greitai traukiasi (kai $n=16$, Perlino sąlygos -- 2 s, o atsitiktinai išdėstytų idealių dalelių -- #box[$ 95$ s]), todėl statistiškai patikimiems rezultatams gauti pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi. Verta paminėti, kad atsitiktinai išsdėstytų dalelių atveju intervalas irgi traukiasi, tačiau daug lėčiau. 
+- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės tarpkvartilinis intervalas greitai traukiasi (kai $n=16$, Perlino sąlygos -- 2 s, o atsitiktinai išdėstytų idealių dalelių -- #box[$approx 95$ s]), todėl statistiškai patikimiems rezultatams gauti pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi. Verta paminėti, kad atsitiktinai išdėstytų dalelių atveju intervalas irgi traukiasi, tačiau daug lėčiau. 
 
 - Kai modeliuojame atsitiktinai išdėstytų idealių dalelių konstrukciją, mažas modeliuojamos erdvės pasirinkimas lemia nedidelį skirtingų (pagal reakcijos trukmę) pradinių sąlygų skaičių, dėl kurio reakcijos trukmės pasiskirstymas įgauna kelias viršūnes. Ši problema dingsta didinant modeliuojamos erdvės dydį. Taip pat atsitiktinai išsidėsčiusių idealių dalelių pradinės sąlygos gali būti ypač nepalankios -- reakcijos trukmė gali būti stipriai padidėjusi. Šie atvejai yra reti, tačiau gali iškreipti vidurkį, todėl atliekant analizę verta žiūrėti į medianą.
