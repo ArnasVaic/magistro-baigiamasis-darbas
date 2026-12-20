@@ -11,19 +11,18 @@
 - Sudaryta modulinė kompiuterinio modelio architektūra, leidžianti pasirinkti laiko žingsnio, sprendinio saugojimo, reakcijos stabdymo ir kitus komponentus
 
 - Naudojant C++ kalbą įgyvendintas kompiuterinis YAG sintezės modelis
+
 - Sukurtos kompiuterinio modelio sąsajos Python kalbai
 
 - Verifikuoti skaitinio modelio rezultatai. Vienas svarbiausių verifikavimo rezultatų -- YAG sintezės modelis tenkina masės tvermės dėsnį
 
 - Sudarytos padidintų pradinių sąlygų konstrukcijos ir ištirtos jų savybės
 
-- Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis (skiriasi mažiau nei 3 procentiniais punktais)
+- Naudojant VU MIF HPC infrastruktūrą buvo rasti modelio parametrų rinkiniai skirtingiems padidintų pradinių sąlygų konstrukcijų egzemplioriams, su kuriais modelio apskaičiuotos masės dalys atitinka eksperimentinius duomenis (skiriasi iki 2.5 procentinių punktų)
 
 #heading(numbering: none, "Išvados", level: 2)
 
-- Sukurtas modelis ir rasti parametrų rinkiniai atkartoja bendrą reakcijos eigą ir eksperimento metu pastebimą medžiagų masės dalių pasiskirstymą, tačiau skirtumai išlieka pastebimi: modelio apskaičiuotos medžiagų masės dalys nuo tikrųjų reikšmių gali skirtis iki 3 procentinių punktų (absoliuti paklaida).
-
-- Sukurtas modelis buvo pritaikytas tik galutinėms medžiagų masės dalims prognozuoti, nes eksperimentinių duomenų apie jų kitimą reakcijos eigoje nėra.
+- Sukurtas modelis ir rasti parametrų rinkiniai atkartoja eksperimento (prie $1400 degree$C temperatūros) metu pastebimą medžiagų masės dalių pasiskirstymą, tačiau skirtumai išlieka pastebimi: modelio apskaičiuotos medžiagų masės dalys nuo tikrųjų reikšmių gali skirtis iki 2.5 procentinių punktų (absoliuti paklaida).
 
 - Nepriklausomai nuo pradinės sąlygos, rasti reakcijos greičio koeficientai turi panašias reikšmes, kurios ir tarp skirtingų to paties tipo pradinės sąlygos egzempliorių beveik visais atvejais skiriasi nežymiai. Tai rodo, kad eksperimentiniai duomenys, nors ir mažos apimties, suteikia pakankamai informacijos reakcijos greičiui nustatyti.
 
@@ -31,12 +30,14 @@
 
 - Nepriklausomai nuo pradinės sąlygos, rasti parametrų rinkiniai atkartoja eksperimentinius rezultatus panašiu tikslumu ($cal(L)$ reikšmės svyruoja nuo $1.22$ iki $2.44$). Tai rodo, kad pradinės sąlygos konstrukcija neturi didelio poveikio rezultatams, todėl gali būti pasirinkta remiantis kitais kriterijais.
 
+- Nepriklausomai nuo pradinės sąlygos tipo, didinant modeliuojamos erdvės dydį reakcijos trukmės mediana nusistovi, tai rodo, kad galima modeliuoti mažas fizines erdves norint gauti tikslius rezultatus susijusius su reakacijos trukme.
+
 // - Perlino triukšmu grįstos pradinės sąlygos modeliavimas atskleidė keletą naudingų savybių -- ši pradinė sąlyga yra paranki modeliuojant didesnes erdves, kai viena iš dažniausiai kylančių praktinių problemų yra sprendimo greitis.
 
-- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės mediana, artėdama prie ribinės reikšmės, nežymiai sumažėja. Tai padeda valdyti eksperimento trukmę, priešingai nei pradinės sąlygos, kurių reakcijos trukmės mediana auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas).
+- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės mediana, artėdama prie ribinės reikšmės, nežymiai sumažėja. Tai padeda sumažinti greitį, kuriuo auga skaičiavimų trukmė modeliuojant vis didesnes erdves. 
 
-- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės deviacija greitai nyksta, todėl statistiškai patikimiems rezultatams pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi.
+// Modeliuojant pradines sąlygas, kurių reakcijos trukmės mediana auga (pavyzdžiui, atsitiktinis idealių dalelių išdėstymas) sprendimo trukmė ilgėja.
 
-- Atsitiktinai išdėstytų idealių dalelių konstrukcija yra pagal apibrėžimą nedeterministiška, tačiau dėl to, kad dalelės yra modeliuojamos kaip idealūs kvadratai, mažas modeliuojamos erdvės pasirinkimas lemia nedidelį struktūriškai skirtingų pradinių sąlygų skaičių, dėl kurio reakcijos trukmės pasiskirstymas įgauna kelias viršūnes. Ši problema dingsta didinant modeliuojamos erdvės dydį.
+- Didėjant modeliuojamai erdvei, Perlino triukšmu grįstos pradinės sąlygos reakcijos trukmės tarpkvartilinis intervalas greitai traukiasi (Perlino sąlygos IQR = 2 s, kai $n=16$, o atsitiktinių kvadratų #box[IQR $approx 95$ s]), todėl statistiškai patikimiems rezultatams pakanka mažiau bandymų nei su pradinėmis sąlygomis, kurios šia savybe nepasižymi.
 
-- Atsitiktinai išsidėsčiusių idealių dalelių pradinės sąlygos gali būti ypač nepalankios -- reakcijos trukmė gali būti stipriai padidėjusi. Šie atvejai yra reti, tačiau gali iškreipti vidurkį, todėl atliekant analizę verta žiūrėti į medianą.
+- Kai modeliuojame atsitiktinai išdėstytų idealių dalelių konstrukciją, mažas modeliuojamos erdvės pasirinkimas lemia nedidelį skirtingų (pagal reakcijos trukmę) pradinių sąlygų skaičių, dėl kurio reakcijos trukmės pasiskirstymas įgauna kelias viršūnes. Ši problema dingsta didinant modeliuojamos erdvės dydį. Taip pat, atsitiktinai išsidėsčiusių idealių dalelių pradinės sąlygos gali būti ypač nepalankios -- reakcijos trukmė gali būti stipriai padidėjusi. Šie atvejai yra reti, tačiau gali iškreipti vidurkį, todėl atliekant analizę verta žiūrėti į medianą.

@@ -32,7 +32,7 @@ $
   cal(L)(bold(p), hat(bold(p))) = 1/5 sum_(i=1)^5 (p_i-hat(p)_i)^2
 $ <cost-function>
 
-Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kuria naudodamiesi galėsime leisti daugelį skaičiavimo eksperimentų lygiagrečiai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modeliams optimizuoti naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas, skirtas Python kalbai.
+Čia $hat(bold(p))$ yra modelio prognozuojamos medžiagų masės dalys. Šiam tikslui pasiekti pasinaudosime VU MIF HPC infrastruktūra, kuria naudodamiesi galėsime leisti daugelį skaičiavimo eksperimentų lygiagrečiai, tokiu būdu sutrumpinant laiką, kurio reikia norint optimizuoti modelio parametrus. Modeliams optimizuoti naudosime Optuna @akiba2019optuna -- tai atviro kodo hiperparametrų optimizavimo karkasas, skirtas Python kalbai. Kai eksperimentas vykdomas prie $1300 degree$C, gaunamas YAG procentas yra gana nedidelis, o $1400 degree$C ir $1600 degree$C eilučių duomenys skiriasi nežymiai, todėl parmaetrų paiešką atliksime su reakcijos duomenimis, kuri vyksta $1400 degree$C.
 
 #let Dunit = $mu m^2 dot h^(-1)$
 #let Kunit = $mu "m"^3 \/ ("mol h")$
@@ -163,7 +163,7 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
     Pradinių sąlygų ir jų egzempliorių paieškos procesas -- kainos funkcijos reikšmės priklausomybė nuo atliktų bandymų skaičiaus. Ryškios linijos vaizduoja geriausią kainos funkcijos reikšmę iki to momento.],
 ) <search-history>
 
-@search-history galime pastebėti kelius įdomius momentus -- visos septynios pradinės sąlygos pasižymi tuo, kad paieškos procesas po maždaug pirmo šimto eksperimentų pasiekė plokštumą, kurioje kainos funkcijos reikšmė vis dar buvo gana didelė, tačiau praėjus keliems šimtams bandymų pavyko rasti tokius parametrų rinkinius, su kuriais skirtumai nuo tikrųjų reikšmių skiriasi daugiausiai apie 2~%, kaip pavaizduota @mass-parts Taip pat galime pastebėti, kad abiejų nedeterministinių pradinių sąlygų atveju, vykdant paiešką su medianos egzemploriumi, įveikti šią plokštumą prireikė daugiau eksperimentų negu $Q_1$ arba $Q_3$ atveju.
+@search-history galime pastebėti kelius įdomius momentus -- visos septynios pradinės sąlygos pasižymi tuo, kad paieškos procesas po maždaug pirmo šimto eksperimentų pasiekė plokštumą, kurioje kainos funkcijos reikšmė vis dar buvo gana didelė, tačiau praėjus keliems šimtams bandymų pavyko rasti tokius parametrų rinkinius, su kuriais skirtumai nuo tikrųjų reikšmių skiriasi daugiausiai apie 2.5~%, kaip pavaizduota @mass-parts Taip pat galime pastebėti, kad abiejų nedeterministinių pradinių sąlygų atveju, vykdant paiešką su medianos egzemploriumi, įveikti šią plokštumą prireikė gerokai daugiau eksperimentų negu $Q_1$ arba $Q_3$ atveju.
 
 // #todo[
 //   Key details for the text about @mass-parts:
@@ -181,7 +181,9 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
   caption: [Skirtumai tarp tikrųjų masės dalių reikšmių ir tų, kurios buvo apskaičiuotos modeliuojant reakciją su parametrų rinkiniais, kurių kainos funkcijų reikšmės yra mažiausios. Linijos jungia to paties egzemplioriaus masės dalių skirtumų reikšmes skirtingoms medžiagoms.],
 ) <mass-parts>
 
-@mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų po 6 h reakcijos naudojant pradinę sąlygą su $5 : 3$ reagentų santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka gana maža, tik apie 2~%.
+@mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų po 6 h reakcijos naudojant pradinę sąlygą su $5 : 3$ reagentų santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka gana maža, tik apie 2.5~%. Verta pastebėti, kad skirtumai tarp skirtingų tos pačios sąlygos egzempliorių dažnai yra didesni negu tarp to paties tipo egzempliorių skirtingo tipo sąlygose, pavyzdžiui, skirtumas tarp Perlino egzempliorių $Q_3$ ir medianos yra $Delta cal(L) = 0.05$, o tarp $Q_3$ atitiktikių dalelių ir Perlino egzempliorių $Delta cal(L) = 0.01$. 
+
+// Bendrai tai rodo, kad egzemplioriaus kvartilės pasirinkimas turi daugiau įtakos rezultatui nei pradinės sąlygos tipas.
 
 // #todo[
 //   Key details for the text about @best-params and @best-params-table:
@@ -201,7 +203,7 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
   ],
 ) <best-params>
 
-@best-params matome, kad skirtumas tarp reakcijos koeficientų $k_i$, gautų modeliuojant skirtingas pradines sąlygas (diagramoje vertikalus skirtumas tarp greta esančių skirtingos spalvos taškų), nėra didelis -- daugeliu atveju skirtumas nesiekia vienos eilės. Taip nutinka dėl to, kad pasirinkti reakcijos parametrai turi tiesioginį poveikį masės dalių procentams reakcijos pabaigoje. Tuo tarpu difuzijos koeficientų skirtumai visais atvejais yra palyginti dideli -- ypač gerai tai galima matyti atsitiktinių dalelių atveju, kai skirtumas tarp difuzijos koeficiento $D_2$, gauto modeliuojant $Q_1$ egzempliorių, ir medianos egzempliorių yra apie 3 eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Apytikslės gautų parametrų reikšmės yra pateiktos lentelėje @best-params-table[].
+@best-params matome, kad skirtumas tarp reakcijos koeficientų $k_i$, gautų modeliuojant skirtingas pradines sąlygas (diagramoje vertikalus skirtumas tarp greta esančių skirtingos spalvos taškų), nėra didelis -- daugeliu atveju skirtumas nesiekia vienos eilės. Taip nutinka dėl to, kad pasirinkti reakcijos parametrai turi tiesioginį poveikį masės dalių procentams reakcijos pabaigoje. Tuo tarpu difuzijos koeficientų skirtumai visais atvejais yra ganėtinai dideli -- ypač gerai tai galima matyti atsitiktinių dalelių atveju, kai skirtumas tarp difuzijos koeficiento $D_2$, gauto modeliuojant $Q_1$ egzempliorių, ir medianos egzempliorių yra apie 3 eilės. Taip galėtų nutikti dėl to, kad turimi eksperimentiniai duomenys nesuteikia informacijos ir apribojimų medžiagų difuzijai. Apytikslės gautų parametrų reikšmės yra pateiktos lentelėje @best-params-table[].
 
 #figure(
   {
