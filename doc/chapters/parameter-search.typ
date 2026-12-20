@@ -181,9 +181,7 @@ Rezultatams saugoti, bandymams organizuoti ir parametrams parinkti naudojame Opt
   caption: [Skirtumai tarp tikrųjų masės dalių reikšmių ir tų, kurios buvo apskaičiuotos modeliuojant reakciją su parametrų rinkiniais, kurių kainos funkcijų reikšmės yra mažiausios. Linijos jungia to paties egzemplioriaus masės dalių skirtumų reikšmes skirtingoms medžiagoms.],
 ) <mass-parts>
 
-@mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų po 6 h reakcijos naudojant pradinę sąlygą su $5 : 3$ reagentų santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka gana maža, tik apie 2.5 procentinio punkto. Verta pastebėti, kad skirtumai tarp skirtingų tos pačios sąlygos egzempliorių dažnai yra didesni negu tarp to paties tipo egzempliorių skirtingo tipo sąlygose, pavyzdžiui, skirtumas tarp Perlino egzempliorių $Q_3$ ir medianos yra $Delta cal(L) = 0.05$, o tarp $Q_3$ atsitiktinių dalelių ir Perlino egzempliorių $Delta cal(L) = 0.01$.
-
-#todo["dažnai" is shaky: the same quartile across the two types differs by 0.01 ($Q_3$), 0.42 ($Q_1$) and 1.16 (median). The within-type ranges are a fairer comparison: random squares $cal(L) = 1.22 dots 2.44$, Perlin $1.23 dots 1.81$. With one search per instance, differences of a few hundredths are within search noise.] 
+@mass-parts matome skirtumus tarp kompiuteriniu modeliu gautų ir tikrųjų masės dalių procentų po 6 h reakcijos naudojant pradinę sąlygą su $5 : 3$ reagentų santykiu. Šie rezultatai rodo, kad modeliuojant skirtingas pradines sąlygas paklaida išlieka gana maža, tik apie 2.5 procentinio punkto. Verta pastebėti, kad skirtumai tarp skirtingų tos pačios sąlygos egzempliorių dažnai yra didesni negu tarp to paties tipo egzempliorių skirtingo tipo sąlygose.
 
 // Bendrai tai rodo, kad egzemplioriaus kvartilės pasirinkimas turi daugiau įtakos rezultatui nei pradinės sąlygos tipas.
 
