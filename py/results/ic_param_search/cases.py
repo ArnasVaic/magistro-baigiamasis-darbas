@@ -14,7 +14,7 @@
 # IC_PARAM_SEARCH_RATIO sets the Y2O3 / Al2O3 molar ratio of the mixture, through the Y2O3
 # concentration (the arrangement, and so the area of each reagent, stays the same):
 #   stoichiometric   5:3, both reagents react fully (default)
-#   experiment       the ratio the experimental mass percentages P_TRUE imply (about 5:2.79)
+#   experiment       the ratio the experimental mass percentages P_TRUE imply (about 5:2.76)
 #   a:b              any other, e.g. 5:2.9
 # Every ratio other than 5:3 keeps its studies apart, in data-<ratio>/ next to data/.
 
@@ -87,6 +87,17 @@ LOG_D_RANGE = (-20.0, -12.0)
 LOG_K_RANGE = (-12.0, -6.0)
 # Fitted values closer than this to a limit are flagged
 EDGE_MARGIN = 0.1
+
+
+# Studies from before 2026-12-21 did not store their target. They were all fitted to the
+# 1600 C, 19 h column of the experimental data by mistake, not to 1400 C, 6 h (P_TRUE)
+OLD_P_TRUE = (29.21, 19.37, 15.08, 24.06, 12.27)
+
+
+def fitted_target(study: optuna.Study) -> np.ndarray | None:
+    """Mass percentages the losses of the study were computed against, None for a new study."""
+    target = study.user_attrs.get("p_true", OLD_P_TRUE if study.get_trials(deepcopy=False) else None)
+    return None if target is None else np.asarray(target)
 
 
 def at_edge(key: str, value: float) -> bool:

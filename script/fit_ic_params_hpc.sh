@@ -11,13 +11,14 @@
 # With another molar ratio:          sbatch script/fit_ic_params_hpc.sh experiment
 #                                    sbatch script/fit_ic_params_hpc.sh 5:2.9
 #   stoichiometric (default, 5:3), experiment (the ratio implied by the experiment's mass
-#   percentages, about 5:2.79) or Al2O3:Y2O3. Each ratio other than 5:3 writes to its own
+#   percentages, about 5:2.76) or Al2O3:Y2O3. Each ratio other than 5:3 writes to its own
 #   py/results/ic_param_search/data-<ratio>/, so runs of different ratios can go at the same time.
 #   For progress and merging, prefix the commands below with IC_PARAM_SEARCH_RATIO=<same ratio>.
 # Progress:                          tail -f slurm-ic-params-<job>_<task>.out
 #                                    python py/results/ic_param_search/fit_params.py --list
 # Afterwards, merge the results:     python py/results/ic_param_search/collect_params.py
 #
+# If P_TRUE changed, move the old data directory away first, the search refuses to mix targets.
 # A timed out task resumes where it stopped when submitted again (same --trials and --cells).
 # Rough cost: one solve ~45 s with 20 cells per particle, so 1500 trials on 32 CPUs is ~40 min
 # per case. Adjust --cpus-per-task to the nodes of the partition.

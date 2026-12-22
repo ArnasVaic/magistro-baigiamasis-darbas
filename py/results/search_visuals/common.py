@@ -1,15 +1,21 @@
 # Shared loading and styling for the search visuals.
 # IC_PARAM_SEARCH_RATIO picks the run, as in ic_param_search/cases.py:
-#   stoichiometric (default, 5:3) -> data/,  experiment (about 5:2.79) -> data-experiment/
+#   stoichiometric (default, 5:3) -> data/,  experiment (about 5:2.76) -> data-experiment/
 
 import os
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import optuna
 from optuna.storages import JournalStorage
 from optuna.storages.journal import JournalFileBackend
 from optuna.trial import TrialState
+from yag_utils.constants import P_TRUE
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ic_param_search"))
+from cases import fitted_target
 
 RATIO = os.environ.get("IC_PARAM_SEARCH_RATIO", "stoichiometric")
 DATA = {"stoichiometric": "data", "5:3": "data", "experiment": "data-experiment"}[RATIO]
@@ -67,6 +73,9 @@ def trials(case: str) -> list[optuna.trial.FrozenTrial]:
     """All trials of the case's study, failed ones included."""
     path = DATA_DIR / case / "optuna-journal.log"
     study = optuna.load_study(study_name=case, storage=JournalStorage(JournalFileBackend(str(path))))
+    target = fitted_target(study)
+    if target is not None and not np.allclose(target, P_TRUE):
+        print(f"WARNING: {case} was fitted to {target.tolist()}, not to P_TRUE, its losses are outdated", file=sys.stderr)
     return study.get_trials(deepcopy=False)
 
 

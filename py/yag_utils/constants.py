@@ -5,8 +5,8 @@
 import numpy as np
 import yag_model
 
-# Experimental data, element percentage by mass after 6hrs at 1400C
-P_TRUE = np.array([29.21, 19.37, 15.08, 24.06, 12.27])
+# Experimental data, mass percentage of Al2O3, Y2O3, YAM, YAP, YAG after 6 h at 1400 C
+P_TRUE = np.array([29.48, 19.32, 14.84, 24.30, 12.05])
 
 # Molar masses (g/mol) of Al2O3, Y2O3, YAM, YAP, YAG, defined once in the C++ core
 MOLAR_MASSES = yag_model.MOLAR_MASSES

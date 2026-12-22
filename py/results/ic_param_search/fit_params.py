@@ -182,6 +182,15 @@ def run_case(name: str, n_trials: int, workers: int, cells: int, seed: int) -> N
     describe(name, cells)
 
     study = load_study(name)
+    # Losses against another target cannot be mixed, and a finished old study would count as done
+    target = cases.fitted_target(study)
+    if target is not None and not np.allclose(target, P_TRUE):
+        sys.exit(
+            f"[{name}] the study was fitted to {target.tolist()}, not to P_TRUE = {P_TRUE.tolist()}. "
+            f"Move {cases.DATA_DIR} away to start over, or set IC_PARAM_SEARCH_DATA to a new directory."
+        )
+    study.set_user_attr("p_true", P_TRUE.tolist())
+
     stored_cells = study.user_attrs.get("cells_per_particle")
     if stored_cells is not None and stored_cells != cells:
         sys.exit(
