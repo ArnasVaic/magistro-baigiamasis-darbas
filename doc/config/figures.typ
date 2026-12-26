@@ -45,8 +45,7 @@
       // dot
       if it.kind != image { it.separator }
 
-      // Typst only automatically adds space after separator if figure kind is table 
-      if it.kind == image or it.kind == raw { " " }
+      " "
       it.body
     } else {
       it.supplement
