@@ -10,7 +10,6 @@
 
 #let fill = rgb("#e9e9e9")
 #let small(body) = text(size: 0.85em, body)
-#let dashed = (dash: "dashed", thickness: 0.6pt)
 
 // Several instances drawn as a stack of cards
 #let stack(n: 3, offset: 2.5pt) = (node, extrude) => {
@@ -51,8 +50,7 @@
         inset: 12pt,
         corner-radius: 6pt,
       ),
-      node(enclose: (<job1-title>, <study>, <journal>, <workers>), name: <job1>, inset: 10pt),
-      node(enclose: (<theta>, <loss>), name: <trial>, stroke: dashed, fill: none, inset: 8pt),
+      node(enclose: (<job1-title>, <study>, <journal>, <workers>, <workers-label>), name: <job1>, inset: 10pt),
 
       // Initial conditions
       node((0.5, 0), [*Ideali P. S.* \ #small[(nekintanti)]], name: <ic-ideal>),
@@ -67,6 +65,7 @@
       node((0, 2.75), [*Optuna tyrimas* \ #small[TPE, 1500 bandymų]], name: <study>, fill: white),
       node((1, 2.75), [*Optuna žurnalas*], name: <journal>, fill: white),
       node((0, 3.95), [$w_1, ..., w_32$], name: <workers>, fill: white, shape: stack()),
+      node((0.72, 3.95), small[darbininkai, vykdantys \ YAG sintezės modelį], name: <workers-label>, stroke: none, fill: none, inset: 0pt),
       edge(<study>, <journal>, "->"),
       edge(<study>, <workers>, "->", label: small[$bold(theta)$], bend: -35deg, label-side: right),
       edge(<workers>, <study>, "->", label: small[$cal(L)$], bend: -35deg, label-side: right),
@@ -80,17 +79,9 @@
       edge(<ic-random>, <jobs-random>, "->"),
       edge(<ic-perlin>, <jobs-perlin>, "->"),
 
-      // One trial, as run by every worker
-      node((0, 6.2), [$bold(theta) = (D_i, k_j)$], name: <theta>, fill: white),
-      node((1, 6.2), [*Sprendimas*], name: <solve>, fill: white),
-      node((2, 6.2), [$cal(L)(bold(p), hat(bold(p)))$], name: <loss>, fill: white),
-      edge(<theta>, <solve>, "->"),
-      edge(<solve>, <loss>, "->", label: small[$hat(bold(p))$]),
-      edge(<workers>, <theta>, "--", snap-to: (<workers>, <trial>), label: small[vienas bandymas], label-side: left, label-pos: 0.7),
-
       // Results
-      node((3, 6.2), [*Geriausi parametrai* \ #small[kiekvienai P. S.]], name: <best>),
-      edge(<jobs-perlin>, <best>, "->", snap-to: (<hpc>, <best>), label: small[7 #sym.times], label-side: left),
+      node((1.5, 6.4), [*Geriausi parametrai* \ #small[kiekvienai P. S.]], name: <best>),
+      edge((1.5, 3.1), <best>, "->", snap-to: (<hpc>, <best>), label: small[7 #sym.times], label-side: left),
     )
   },
   caption: [
