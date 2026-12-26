@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import optuna
+from matplotlib.colors import to_rgb
 from optuna.storages import JournalStorage
 from optuna.storages.journal import JournalFileBackend
 from optuna.trial import TrialState
@@ -67,6 +68,20 @@ def label(case: str) -> str:
 def style(case: str) -> dict:
     family, q = CASES[case]
     return dict(color=COLORS[family], marker=MARKERS[q])
+
+
+BAR_WIDTH = 0.26  # of a group, one bar per instance of an IC family
+
+
+def bar_style(case: str) -> tuple[float, dict]:
+    """Offset of the case's bar in its group and its look: the median solid, Q1 and Q3 lighter."""
+    family, q = CASES[case]
+    group = [c for c, (f, _) in CASES.items() if f == family]
+    color = np.array(to_rgb(QUANTILE_COLORS[q]))
+    if q in ("$Q_1$", "$Q_3$"):
+        color = 0.45 * color + 0.55  # mixed with white
+    offset = (group.index(case) - (len(group) - 1) / 2) * BAR_WIDTH
+    return offset, dict(width=BAR_WIDTH * 0.9, color=color, zorder=2)
 
 
 def trials(case: str) -> list[optuna.trial.FrozenTrial]:

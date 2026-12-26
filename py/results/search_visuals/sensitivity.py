@@ -1,6 +1,8 @@
 # Loss when one parameter of the best fit moves a decade down or up, the others fixed: a flat
 # row means the mass fractions say nothing about that parameter. 10 cells per particle instead
 # of 20, about 40 s per case on 8 cores. Cases as arguments, by default the median instances.
+# On 10 cells the Perlin Q1 and Q3 mixtures come out at about 5:2.9, not 5:3, so their loss is
+# lower than in the search. Compare the rows with each other, not with the search.
 
 import sys
 from concurrent.futures import ThreadPoolExecutor
